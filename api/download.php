@@ -20,7 +20,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Only accept posts from our own pages.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = vx_config()['allowed_origins'] ?? ['https://vestigex.app', 'https://www.vestigex.app'];
+$allowedOrigins = vx_config()['allowed_origins'] ?? ['https://vestigex-forensics.com', 'https://www.vestigex-forensics.com', 'https://vestigex.app', 'https://www.vestigex.app'];
 if ($origin !== '' && !in_array($origin, $allowedOrigins, true)) {
     vx_reply(403, ['ok' => false, 'error' => 'Forbidden']);
 }

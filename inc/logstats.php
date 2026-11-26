@@ -1,5 +1,5 @@
 <?php
-// Counts downloads and updater activity from the Apache access log of cdn.vestigex.app.
+// Counts downloads and updater activity from the Apache access log of cdn.vestigex-forensics.com and cdn.vestigex.app (one vhost serves both).
 // Reads only the new part of each log on every call and keeps running totals in
 // logstats.json. Addresses are reduced to a salted hash for de-duplication and never stored raw.
 if (!defined('VX_APP')) { http_response_code(404); exit; }
