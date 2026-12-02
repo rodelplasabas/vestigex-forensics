@@ -43,7 +43,7 @@
   "applicationCategory": "SecurityApplication",
   "applicationSubCategory": "Digital forensics and incident response",
   "operatingSystem": "Windows 10, Windows 11, Linux",
-  "softwareVersion": "1.7.0-beta",
+  "softwareVersion": "2.0.0",
   "url": "https://vestigex-forensics.com/",
   "image": "https://vestigex-forensics.com/assets/og-image.png",
   "downloadUrl": "https://vestigex-forensics.com/#download",
@@ -54,7 +54,7 @@
   },
   "featureList": [
     "Disk image analysis (E01, raw, VHD/VHDX)",
-    "Memory forensics with Volatility 3",
+    "Memory forensics with its own engine and Volatility 3",
     "iPhone and Android analysis",
     "Super-timeline",
     "Threat hunting with Sigma and MITRE ATT&CK",
@@ -64,6 +64,7 @@
   ]
 }
 </script>
+<script>try{var t=localStorage.getItem("vx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -361,6 +362,73 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
 .ack p + p { margin-top: 10px; }
 .legal { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 .78rem var(--mono); color: var(--steel); }
 .release-date { display: block; margin: 4px 0; color: var(--muted); font-size: .85rem; }
+
+/* editions, Pro marks */
+.pro { display: inline-block; font: 500 .62rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 3px 6px; border-radius: 3px; color: var(--accent-hi); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); vertical-align: 2px; margin-left: 4px; }
+.eds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .eds { grid-template-columns: minmax(0, 1fr); } }
+.ed { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 28px; display: grid; gap: 18px; align-content: start; }
+.ed-pro { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 55%); }
+.ed-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ed-h h3 { font-size: 1.35rem; }
+.price { font: 500 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
+.ed-pro .price { color: var(--accent-hi); }
+.ed ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: .93rem; }
+.ed li { padding-left: 16px; position: relative; }
+.ed li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--accent); transform: skewX(-50deg); }
+.ed-free { color: var(--muted); font-size: .92rem; border-left: 2px solid var(--ok); padding-left: 12px; }
+.ed-free b { color: var(--fg); font-weight: 500; }
+.ed .btn { justify-self: start; }
+.pkgs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .pkgs-2 { grid-template-columns: minmax(0, 1fr); } }
+.pkgs + .pkgs { margin-top: 20px; }
+.pkg.pro-pkg { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* theme picker */
+.theme-pick { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 2px; gap: 2px; }
+.theme-pick button { display: grid; place-items: center; width: 28px; height: 26px; border: 0; border-radius: 99px; background: none; color: var(--muted); cursor: pointer; }
+.theme-pick button:hover { color: var(--fg); }
+.theme-pick button[aria-checked="true"] { background: var(--raised); color: var(--accent-hi); }
+@media (max-width: 860px) { .theme-pick { align-self: flex-start; margin-top: 12px; } }
+html.theme-fade, html.theme-fade * { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }
+
+/* motion: only for visitors who have not asked for less of it, and only once the script runs */
+.btn { transition: background-color .15s, border-color .15s, transform .15s, box-shadow .15s; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary:hover { box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--accent) 80%, transparent); }
+  .pkg, .ed, .area, .req { transition: border-color .2s, transform .25s ease, box-shadow .25s ease; }
+  .pkg:hover, .ed:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -28px rgba(0,0,0,.6); }
+  .area:hover { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+
+  @keyframes vx-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes vx-row { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes vx-flag { 0%, 100% { background: color-mix(in srgb, var(--sev-high) 9%, transparent); } 50% { background: color-mix(in srgb, var(--sev-high) 22%, transparent); } }
+  @keyframes vx-drift { from { background-position: 0 0; } to { background-position: 260px 0; } }
+  @keyframes vx-blink { 50% { opacity: .35; } }
+
+  .js .hero .eyebrow, .js .hero h1, .js .hero .lede, .js .hero .cta-row, .js .hero .cta-note, .js .hero .etym { animation: vx-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .js .hero h1 { animation-delay: .08s; } .js .hero .lede { animation-delay: .16s; } .js .hero .cta-row { animation-delay: .24s; }
+  .js .hero .cta-note { animation-delay: .3s; } .js .hero .etym { animation-delay: .36s; }
+  .js .hero figure { animation: vx-rise .9s .2s cubic-bezier(.2,.7,.2,1) both; }
+  .js .tl tbody tr { animation: vx-row .45s ease both; }
+  .js .tl tbody tr:nth-child(1) { animation-delay: .7s; } .js .tl tbody tr:nth-child(2) { animation-delay: .82s; }
+  .js .tl tbody tr:nth-child(3) { animation-delay: .94s; } .js .tl tbody tr:nth-child(4) { animation-delay: 1.06s; }
+  .js .tl tbody tr:nth-child(5) { animation-delay: 1.18s; } .js .tl tbody tr:nth-child(6) { animation-delay: 1.3s; }
+  .js .tl tbody tr:nth-child(7) { animation-delay: 1.42s; }
+  .js .tl tr.hit td { animation: vx-flag 1.2s 1.7s ease-in-out 2; }
+  .hero::before { animation: vx-drift 40s linear infinite; }
+  .offline::before { animation: vx-blink 2.4s ease-in-out infinite; }
+
+  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .2s, box-shadow .25s; transition-delay: var(--d, 0s); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+  .js .step::before { transition: transform .4s cubic-bezier(.3,1.6,.5,1), background-color .3s; transform: scale(.4); }
+  .js .flow.in .step::before { transform: none; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+  .js .flow .step { border-top-color: var(--line); transition: border-color .5s ease; transition-delay: var(--d, 0s); }
+  .js .flow.in .step { border-top-color: var(--accent); }
+  @media (max-width: 900px) { .js .flow .step { border-left-color: var(--line); } .js .flow.in .step { border-left-color: var(--accent); } }
+}
 </style>
 </head>
 <body>
@@ -377,9 +445,16 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
       <a href="#evidence">Evidence</a>
       <a href="#hunt">Threat hunt</a>
       <a href="#acquire">Acquisition</a>
+      <a href="#editions">Editions</a>
       <a href="#changelog">Changelog</a>
       <a class="social" href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener" aria-label="Rodel Plasabas on LinkedIn" title="Rodel Plasabas on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="lbl">LinkedIn</span></a>
       <a class="social" href="https://discord.gg/9P9mwbh7GY" target="_blank" rel="noopener noreferrer" aria-label="Join VESTIGEX on Discord" title="Join VESTIGEX on Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0c-.17-.38-.41-.87-.62-1.25a19.7 19.7 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.02 3.09c.46-.63.87-1.3 1.23-2a13.1 13.1 0 0 1-1.92-.99l.45-.35c3.93 1.79 8.18 1.79 12.06 0l.45.35a13.1 13.1 0 0 1-1.92.99c.36.7.77 1.36 1.23 1.99a19.8 19.8 0 0 0 6.03-3.08c.5-5.18-.84-9.68-3.55-13.69zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.34-.96 2.42-2.16 2.42zm7.98 0c-1.19 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.17 1.1 2.15 2.42c0 1.34-.94 2.42-2.15 2.42z"/></svg><span class="lbl">Discord</span></a>
+      <div class="theme-pick" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-checked="true" title="Match your system"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="sr">System</span></button>
+        <button type="button" role="radio" data-theme-set="light" aria-checked="false" title="Light"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr">Light</span></button>
+        <button type="button" role="radio" data-theme-set="dark" aria-checked="false" title="Dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="sr">Dark</span></button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="https://license.vestigex-forensics.com/portal">Client sign-in</a>
       <a class="btn btn-primary btn-sm" href="#download">Download</a>
     </nav>
   </div>
@@ -394,10 +469,10 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
       <h1>Every trace, <b>examined.</b></h1>
       <p class="lede">VESTIGEX is a Windows and Linux platform for digital forensics and incident response. Bring disk images, memory, phones and triage collections into one case, then search, hunt and report, all on your own machine.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#download">Download 1.7.0-beta</a>
+        <a class="btn btn-primary" href="#download">Download 2.0.0</a>
         <a class="btn btn-ghost" href="#capabilities">See what it does</a>
       </div>
-      <p class="cta-note">Windows 10 / 11 and Linux · installs per user, no administrator rights</p>
+      <p class="cta-note">Windows 10 / 11 and Linux · VESTIGEX Community is free · installs per user, no administrator rights</p>
       <p class="etym"><i>vestige</i> (n.), a trace of something that is no longer present &nbsp;+&nbsp; <i>examination</i></p>
     </div>
 
@@ -457,7 +532,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
     <div class="fact"><strong>Offline by design</strong><span>Evidence and AI stay on the examiner's PC.</span></div>
     <div class="fact"><strong>One case, every source</strong><span>Disk, memory, phone, macOS, Linux, logs.</span></div>
     <div class="fact"><strong>Chain of custody built in</strong><span>Hash-chained custody log and audit trail.</span></div>
-    <div class="fact"><strong>Everything bundled</strong><span>Python, models and tools ship in the installer.</span></div>
+    <div class="fact"><strong>Everything bundled</strong><span>Python, tools and symbols ship in the installer.</span></div>
   </div>
 </div>
 
@@ -466,7 +541,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
     <div class="blk-head">
       <div class="eyebrow">Capabilities</div>
       <h2>From raw evidence to a finished report, without leaving the case.</h2>
-      <p class="lede">VESTIGEX indexes what you add, extracts the artifacts investigators look for, and lays it all on one timeline you can filter by host, source and date.</p>
+      <p class="lede">VESTIGEX indexes what you add, extracts the artifacts investigators look for, and lays it all on one timeline you can filter by host, source and date. Features marked <span class="pro">Pro</span> are in VESTIGEX Pro.</p>
     </div>
     <div class="areas">
       <div class="area">
@@ -484,23 +559,23 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
           <li>Registry, OS artifacts, SRUM, PowerShell 4104, per-browser web history</li>
           <li>Email from PST, OST, MBOX, MSG and EML</li>
           <li>Skype, Teams, Slack, Viber, WhatsApp Desktop and Discord</li>
-          <li>SQLite and plist viewers, credentials page, memory with Volatility 3</li>
+          <li>SQLite and plist viewers, memory with VESTIGEX's own engine and Volatility 3</li>
         </ul>
       </div>
       <div class="area">
         <div class="area-h"><h3>Media analysis</h3><span class="k">Analysis</span></div>
         <ul>
           <li>Photo gallery with EXIF, GPS map and offline place names</li>
-          <li>Text in images (OCR) and speech transcription with Whisper</li>
-          <li>Photo categories and a second opinion from the local vision model</li>
+          <li>Text in images (OCR), and speech transcription with Whisper <span class="pro">Pro</span></li>
+          <li>Photo categories, face match, and image and video forensics <span class="pro">Pro</span></li>
           <li>Video and audio players with previews carried into reports</li>
         </ul>
       </div>
       <div class="area">
         <div class="area-h"><h3>Reporting and custody</h3><span class="k">Reporting</span></div>
         <ul>
-          <li>HTML, PDF and Excel reports with your organization's logo</li>
-          <li>AI-drafted case summary for the examiner to edit</li>
+          <li>HTML, PDF and Excel reports with your organization's logo; Word, RSMF and the portable case <span class="pro">Pro</span></li>
+          <li>AI-drafted case summary for the examiner to edit <span class="pro">Pro</span></li>
           <li>Bookmarks, verdicts and notes that flow into the report</li>
           <li>Hash-chained custody log, audit log and examiner accounts</li>
         </ul>
@@ -536,11 +611,11 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
       <table class="evt">
         <thead><tr><th>Source</th><th>Formats and inputs</th><th>Engine</th></tr></thead>
         <tbody>
-          <tr><td>Disk images</td><td><code>E01</code> <code>raw / dd</code> <code>VHD / VHDX</code> and loose folders</td><td class="m">dissect</td></tr>
+          <tr><td>Disk images</td><td><code>E01</code> <code>raw / dd</code> <code>VHD / VHDX</code> <code>VMDK</code> <code>QCOW2</code> and loose folders</td><td class="m">dissect</td></tr>
           <tr><td>Triage collections</td><td>KAPE output, Velociraptor offline collections, event logs <code>.evtx</code>, IIS / Apache / Nginx logs</td><td class="m">evtx_dump, VESTIGEX parsers</td></tr>
-          <tr><td>Network captures</td><td><code>.pcap</code> <code>.pcapng</code> from Wireshark, tcpdump and similar tools, and Windows <code>.etl</code> traces from pktmon or netsh</td><td class="m">dpkt, dissect.etl, VESTIGEX parsers</td></tr>
-          <tr><td>Cloud exports</td><td>Facebook Download Your Information (JSON) and Meta warrant returns, as a ZIP or folder</td><td class="m">VESTIGEX parsers</td></tr>
-          <tr><td>Memory</td><td>Windows memory images and hibernation files</td><td class="m">Volatility 3</td></tr>
+          <tr><td>Network captures <span class="pro">Pro</span></td><td><code>.pcap</code> <code>.pcapng</code> from Wireshark, tcpdump and similar tools, and Windows <code>.etl</code> traces from pktmon or netsh</td><td class="m">dpkt, dissect.etl, VESTIGEX parsers</td></tr>
+          <tr><td>Cloud <span class="pro">Pro</span></td><td>Provider returns (Facebook Download Your Information, Meta warrant returns and more), and AWS and Azure audit logs</td><td class="m">VESTIGEX parsers</td></tr>
+          <tr><td>Memory</td><td>Windows memory images, hibernation files and page files</td><td class="m">VESTIGEX memory engine, Volatility 3</td></tr>
           <tr><td>iPhone and Android</td><td>Full file system extractions, iTunes / Finder backups (encrypted too), Android logical collections</td><td class="m">iLEAPP, ALEAPP</td></tr>
           <tr><td>macOS</td><td>Collected files and images, with Unified Logs as an option</td><td class="m">mac_apt</td></tr>
           <tr><td>Linux</td><td>Images and collected files: logs, shell history, system information</td><td class="m">dissect</td></tr>
@@ -553,7 +628,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
 <section class="blk alt" id="hunt">
   <div class="wrap split">
     <div>
-      <div class="eyebrow">Threat hunt</div>
+      <div class="eyebrow">Threat hunt <span class="pro">Pro</span></div>
       <h2 style="margin-top:14px">See the intrusion, host by host.</h2>
       <p class="lede" style="margin-top:16px">The hunt reads event logs and artifacts together. Findings group into incidents per host with recurring patterns folded, and they are marked on the timeline, the connections graph and the lateral movement view. Run it in the background and keep working.</p>
       <div class="stats">
@@ -576,9 +651,9 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
   <div class="wrap split rev">
     <dl class="list-rows">
       <div class="row"><dt>Drive or USB</dt><dd>Images a whole drive or one volume to a verified E01 or raw image, hashing MD5, SHA-1 and SHA-256 as it reads. <span class="tag">Verified against FTK Imager</span></dd></div>
-      <div class="row"><dt>iPhone / iPad</dt><dd>An encrypted backup over USB, every file hashed and checked, every change made to the device recorded. <span class="tag">Tested on a real iPhone</span></dd></div>
-      <div class="row"><dt>Android</dt><dd>A logical collection over adb: shared storage, call log, SMS, contacts, installed apps and accounts. <span class="tag">Tested on a real phone</span></dd></div>
-      <div class="row"><dt>Remote hosts</dt><dd>Builds a Velociraptor offline collector and imports what it brings back.</dd></div>
+      <div class="row"><dt>iPhone / iPad <span class="pro">Pro</span></dt><dd>An encrypted backup over USB, every file hashed and checked, every change made to the device recorded. <span class="tag">Tested on a real iPhone</span></dd></div>
+      <div class="row"><dt>Android <span class="pro">Pro</span></dt><dd>A logical collection over adb: shared storage, call log, SMS, contacts, installed apps and accounts. <span class="tag">Tested on a real phone</span></dd></div>
+      <div class="row"><dt>Remote computers <span class="pro">Pro</span></dt><dd>The VESTIGEX Agent collects from Windows, Linux and macOS computers with a package built and signed for the case, and what it collects comes straight into the case.</dd></div>
     </dl>
     <div>
       <div class="eyebrow">Acquisition</div>
@@ -591,7 +666,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
 <section class="blk alt">
   <div class="wrap split">
     <div>
-      <div class="eyebrow">Local AI</div>
+      <div class="eyebrow">Local AI <span class="pro">Pro</span></div>
       <h2 style="margin-top:14px">An assistant that never sends your evidence anywhere.</h2>
       <p class="lede" style="margin-top:16px">VESTIGEX runs language and vision models through Ollama on your own GPU. Ask questions about the case in plain language, and have it draft the case summary for you to review and edit.</p>
       <div class="themes" aria-label="Colour themes">
@@ -616,63 +691,86 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
   </div>
 </section>
 
+<section class="blk" id="editions">
+  <div class="wrap">
+    <div class="blk-head">
+      <div class="eyebrow">Editions</div>
+      <h2>Two editions from one codebase.</h2>
+      <p class="lede">VESTIGEX Community is free for everyone. VESTIGEX Pro adds acquisition, threat hunting, media forensics and every AI feature. Pro features show in Community with a lock, so you can see what they do.</p>
+    </div>
+    <div class="eds">
+      <div class="ed" data-reveal>
+        <div class="ed-h"><h3>VESTIGEX Community</h3><span class="price">Free</span></div>
+        <ul>
+          <li>Disk images (E01, raw, VHD / VHDX, VMDK, QCOW2) with BitLocker and LUKS, Volume Shadow Copies and LVM</li>
+          <li>File systems with deleted files, carving, hash sets, keyword search with OCR, and YARA</li>
+          <li>Computer artifacts, e-mail, and phone extractions already on disk</li>
+          <li>Memory analysis: memory dumps, hibernation files and page files</li>
+          <li>One timeline across sources, Connections, EXIF and the map, detection rules</li>
+          <li>HTML, PDF and Excel reports</li>
+        </ul>
+        <a class="btn btn-primary" href="#download">Download Community</a>
+      </div>
+      <div class="ed ed-pro" data-reveal>
+        <div class="ed-h"><h3>VESTIGEX Pro</h3><span class="price">Licensed</span></div>
+        <ul>
+          <li>Everything in Community, plus:</li>
+          <li>Phone acquisition, vehicles, DVR and CCTV recorders, cloud returns and cloud logs, network captures</li>
+          <li>Threat hunting: IOC sweeps, lateral movement, the Process Inspector and the memory rootkit views</li>
+          <li>Media AI, face match, image and video forensics, fingerprints</li>
+          <li>Every AI feature, local or online, and remote collection with the VESTIGEX Agent</li>
+          <li>Word, RSMF, JSON and Markdown exports and the portable case</li>
+        </ul>
+        <p class="ed-free"><b>Free for verified law enforcement agencies, government CERTs and academic institutions.</b> Pro downloads are in the client portal.</p>
+        <div class="cta-row" style="margin-top:0"><a class="btn btn-primary" href="https://license.vestigex-forensics.com/portal">Client sign-in</a><a class="btn btn-ghost" href="https://discord.gg/9P9mwbh7GY" target="_blank" rel="noopener noreferrer">Ask about a licence</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="dl" id="download">
   <div class="wrap">
     <div class="eyebrow">Download</div>
     <h2 style="margin-top:14px">Get VESTIGEX</h2>
-    <div class="ver"><span class="v">1.7.0-beta</span><span>USB connections on the timeline, online AI services · Windows 10 and 11, and Linux, 64-bit</span></div>
+    <div class="ver"><span class="v">2.0.0</span><span>VESTIGEX Community and VESTIGEX Pro · Windows 10 and 11, and Linux, 64-bit</span></div>
 
-    <div class="pkgs pkgs-3">
-      <div class="pkg main-pkg">
-        <div class="pkg-h"><h3>Offline installer</h3><span class="badge">Everything included</span></div>
+    <div class="pkgs pkgs-2">
+      <div class="pkg main-pkg" data-reveal>
+        <div class="pkg-h"><h3>Community for Windows</h3><span class="badge">Free · everything included</span></div>
         <p>Every component in one download. Nothing is fetched during setup, so it suits air-gapped forensic workstations.</p>
         <div class="files">
-          <div class="file"><div><code>VESTIGEX-1.7.0-beta-Offline.zip</code><small>App, Python runtime, speech and image models, CUDA 12 libraries, all forensic tools, Ollama installer, user guide</small></div><span class="sz">8.6 GB</span></div>
+          <div class="file"><div><code>VESTIGEX-Community-2.0.0-Offline.zip</code><small>App, Python runtime, all forensic tools, Volatility 3 with its symbols, user guide</small></div><span class="sz">2.7 GB</span></div>
         </div>
-        <a class="btn btn-primary dl-link" href="https://cdn.vestigex-forensics.com/1.7.0-beta/VESTIGEX-1.7.0-beta-Offline.zip" download>Download offline installer</a>
-        <code class="sha">SHA-256 7108a4f64bcc8491bb066047e16aa06935f7ad3a86fdc0b36ba9574d7122cf5a</code>
+        <a class="btn btn-primary dl-link" href="https://cdn.vestigex-forensics.com/2.0.0/VESTIGEX-Community-2.0.0-Offline.zip" download>Download for Windows</a>
+        <code class="sha">SHA-256 8a599428fdb9ed8e7e53e55d2059b2414a68c3cb63f320a5237957337bdd7ad2</code>
       </div>
-      <div class="pkg">
-        <div class="pkg-h"><h3>Online installer</h3><span class="badge">Smaller download</span></div>
-        <p>Installs the essentials, then a download manager fetches the speech and image models, CUDA libraries and Ollama from their official sources, showing each item's progress and checking every file.</p>
+      <div class="pkg main-pkg" data-reveal>
+        <div class="pkg-h"><h3>Community for Linux</h3><span class="badge">Free · everything included</span></div>
+        <p>Every component in one archive for 64-bit Linux. Installs for the current user, no root needed.</p>
         <div class="files">
-          <div class="file"><div><code>VESTIGEX-1.7.0-beta-Online.zip</code><small>About 5.4 GB more is downloaded during setup; you can skip items and get them later in Settings</small></div><span class="sz">3.3 GB</span></div>
+          <div class="file"><div><code>VESTIGEX-Community-2.0.0-Linux-Offline.tar.gz</code><small>Extract and run ./install.sh</small></div><span class="sz">2.9 GB</span></div>
         </div>
-        <a class="btn btn-ghost dl-link" href="https://cdn.vestigex-forensics.com/1.7.0-beta/VESTIGEX-1.7.0-beta-Online.zip" download>Download online installer</a>
-        <code class="sha">SHA-256 57adc06f12e01ecd5d1cfc0a6f27dfd1794c4bb68e6c8a9cb3d6c9756c4f0ddb</code>
+        <a class="btn btn-primary dl-link" href="https://cdn.vestigex-forensics.com/2.0.0/VESTIGEX-Community-2.0.0-Linux-Offline.tar.gz" download>Download for Linux</a>
+        <code class="sha">SHA-256 5db65c54e9f6af61dfaffa25dc7e263a8667cdbd0b8106b40889111eeafca8f1</code>
       </div>
-      <div class="pkg">
-        <div class="pkg-h"><h3>Online updater</h3><span class="badge">Already installed?</span></div>
-        <p>Brings any earlier version up to date, on Windows and Linux. It compares your installation with the current release and downloads only the files that differ, each checked against a signed list. A failed update rolls back. Cases, accounts, settings and hash sets are kept. From 1.5.0-beta VESTIGEX updates itself and you no longer need this.</p>
+    </div>
+
+    <div class="pkgs">
+      <div class="pkg pro-pkg" data-reveal>
+        <div class="pkg-h"><h3>VESTIGEX Pro</h3><span class="badge">For licensed clients</span></div>
+        <p>The Pro installers for Windows and Linux, offline and online, are in the client portal. Sign in with your email address, password and authenticator code; each download link is made for your account and lasts ten minutes. Verified law enforcement agencies, government CERTs and academic institutions get Pro free.</p>
+        <div class="cta-row" style="margin-top:0"><a class="btn btn-primary" href="https://license.vestigex-forensics.com/portal">Client sign-in</a><a class="btn btn-ghost" href="https://discord.gg/9P9mwbh7GY" target="_blank" rel="noopener noreferrer">Ask about a licence</a></div>
+      </div>
+      <div class="pkg" data-reveal>
+        <div class="pkg-h"><h3>Online updater</h3><span class="badge">Older than 1.5.0?</span></div>
+        <p>From 1.5.0 VESTIGEX updates itself, and each edition updates from its own signed store. For an older installation, this brings it up to date: only the files that differ are downloaded, each checked against a signed list, and a failed update rolls back. Cases, accounts, settings and hash sets are kept.</p>
         <div class="files">
           <div class="file"><div><code>VESTIGEX-Online-Updater.zip</code><small>Extract and run Update VESTIGEX Online.cmd (Linux: ./update-online.sh)</small></div><span class="sz">15 KB</span></div>
         </div>
         <a class="btn btn-ghost dl-link" href="https://cdn.vestigex-forensics.com/update/VESTIGEX-Online-Updater.zip" download>Download online updater</a>
       </div>
     </div>
-
-    <h3 style="margin-top:36px">Linux</h3>
-    <div class="pkgs">
-      <div class="pkg">
-        <div class="pkg-h"><h3>Linux offline</h3><span class="badge">Everything included</span></div>
-        <p>Every component in one archive for 64-bit Linux. Installs for the current user, no root needed.</p>
-        <div class="files">
-          <div class="file"><div><code>VESTIGEX-1.7.0-beta-Linux-Offline.tar.gz</code><small>Extract and run ./install.sh</small></div><span class="sz">7.3 GB</span></div>
-        </div>
-        <a class="btn btn-primary dl-link" href="https://cdn.vestigex-forensics.com/1.7.0-beta/VESTIGEX-1.7.0-beta-Linux-Offline.tar.gz" download>Download Linux offline</a>
-        <code class="sha">SHA-256 5bddede5eb31c730b0aecfae32b2bfb6aacb46db387595b0281f79d8eabaec38</code>
-      </div>
-      <div class="pkg">
-        <div class="pkg-h"><h3>Linux online</h3><span class="badge">Smaller download</span></div>
-        <p>Installs the essentials and fetches the larger components during setup.</p>
-        <div class="files">
-          <div class="file"><div><code>VESTIGEX-1.7.0-beta-Linux-Online.tar.gz</code><small>Extract and run ./install.sh</small></div><span class="sz">3.6 GB</span></div>
-        </div>
-        <a class="btn btn-ghost dl-link" href="https://cdn.vestigex-forensics.com/1.7.0-beta/VESTIGEX-1.7.0-beta-Linux-Online.tar.gz" download>Download Linux online</a>
-        <code class="sha">SHA-256 0681b104e76a9a7ec9e1d978505177f212272e52e5e71719d9d27f3c525038a8</code>
-      </div>
-    </div>
-    <p class="cta-note">All downloads come from cdn.vestigex-forensics.com, with hashes in <a href="https://cdn.vestigex-forensics.com/1.7.0-beta/SHA256SUMS.txt">SHA256SUMS.txt</a>. Check a download in PowerShell with <span class="mono">Get-FileHash &lt;file&gt;</span>, or on Linux with <span class="mono">sha256sum &lt;file&gt;</span>. <a href="assets/VESTIGEX-User-Guide.pdf">Read the user guide (PDF)</a></p>
+    <p class="cta-note">Community downloads come from cdn.vestigex-forensics.com, with hashes in <a href="https://cdn.vestigex-forensics.com/2.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. Check a download in PowerShell with <span class="mono">Get-FileHash &lt;file&gt;</span>, or on Linux with <span class="mono">sha256sum &lt;file&gt;</span>. <a href="assets/VESTIGEX-User-Guide.pdf">Read the user guide (PDF)</a></p>
 
     <div class="req-grid">
       <div class="req">
@@ -680,8 +778,8 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
         <ul>
           <li><b>Windows 10 or 11</b>, 64-bit</li>
           <li><b>Linux</b>, 64-bit Intel or AMD, a desktop distribution from 2020 or later (glibc 2.28+): Ubuntu 20.04+, Debian 11+, Fedora 32+</li>
-          <li>About 12 GB free for the installation, plus space for your cases</li>
-          <li>An NVIDIA GPU is recommended for the local AI and speech transcription (on Linux, with the NVIDIA driver installed)</li>
+          <li>About 5 GB free for VESTIGEX Community, 12 GB for VESTIGEX Pro, plus space for your cases</li>
+          <li>VESTIGEX Pro: an NVIDIA GPU is recommended for the local AI and speech transcription (on Linux, with the NVIDIA driver installed)</li>
         </ul>
       </div>
       <div class="req">
@@ -691,18 +789,18 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
           <li><b>Linux:</b> extract with <span class="mono">tar -xzf</span> and run <span class="mono">./install.sh</span>. No root needed.</li>
           <li>Open VESTIGEX from the Start menu or the applications menu.</li>
           <li>Sign in as <b>admin</b> / <b>admin</b> and choose a new password.</li>
-          <li>Already installed? Run <span class="mono">Update VESTIGEX Online.cmd</span> (Linux: <span class="mono">./update-online.sh</span>) from the online updater.</li>
+          <li>VESTIGEX Pro: activate your licence in Settings &gt; Licence, online, or offline for an air-gapped computer.</li>
         </ol>
       </div>
       <div class="req">
         <h3>Good to know</h3>
         <ul>
           <li>Installs for the current user: <span class="mono">%LOCALAPPDATA%\Programs\VESTIGEX</span> on Windows, <span class="mono">~/.local/share/vestigex</span> on Linux</li>
-          <li>From 1.5.0-beta VESTIGEX checks for a new version when it starts, asks before it updates and shows what is new afterwards; the check can be turned off in Settings</li>
+          <li>VESTIGEX checks for a new version when it starts, asks before it updates and shows what is new afterwards; the check can be turned off in Settings</li>
           <li>Upgrading keeps accounts, settings and hash sets</li>
           <li>Antivirus may block reading malicious evidence; exclude your case folders</li>
-          <li>Linux: Ollama comes from ollama.com and bulk_extractor from your distribution; Velociraptor and drive acquisition are Windows only</li>
-          <li>Beta software: verify important findings with a second tool</li>
+          <li>Linux: Ollama comes from ollama.com and bulk_extractor from your distribution; drive acquisition is Windows only</li>
+          <li>Verify important findings with a second tool</li>
         </ul>
       </div>
     </div>
@@ -717,15 +815,27 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
     </div>
     <div class="log">
       <div class="rel">
-        <div><div class="rv">1.7.0-beta</div><time class="release-date" datetime="2026-11-20">November 20, 2026</time><div class="rn">USB connections on the timeline, online AI services</div></div>
+        <div><div class="rv">2.0.0</div><time class="release-date" datetime="2026-12-02">December 2, 2026</time><div class="rn">Two editions; fingerprints, provider returns, vehicles and more computer artifacts</div></div>
+        <ul>
+          <li><b>VESTIGEX Community and VESTIGEX Pro:</b> Community is free and covers disk images, file systems, carving, keyword search, computer artifacts, e-mail, phone extractions, memory analysis, the timeline and the HTML, PDF and Excel reports. Pro adds acquisition, threat hunting, media forensics, every AI feature and remote collection, with a licence checked offline. Pro features show in Community with a lock.</li>
+          <li><b>A case report for any kind of case:</b> your own summary first, then Key evidence (your bookmarks with notes), a new Chronology, and the automated detections marked as leads. A bookmark now takes a note and tags.</li>
+          <li><b>Phone files in File System:</b> the files of iTunes / Finder backups and of .tar.gz extractions are listed, typed, hashed and searchable like those of any other source.</li>
+          <li><b>Keyword search finds data types by itself:</b> e-mail addresses, URLs, IP addresses, phone and payment card numbers, unallocated space included, with a faster native search.</li>
+          <li><b>Memory analysis with VESTIGEX's own engine</b> for Windows Vista and later, with Volatility 3 as the fallback.</li>
+          <li><b>New in Pro:</b> face match, image and video forensics, AWS and Azure cloud log analysis, fingerprint examination, provider returns, vehicles and more computer artifacts, and the VESTIGEX Agent for remote Windows, Linux and macOS computers.</li>
+          <li><b>New address:</b> the website, downloads and licence activation move to vestigex-forensics.com; the old addresses keep working.</li>
+        </ul>
+      </div>
+      <details class="rel-fold" data-n="0">
+        <summary><span class="meta"><span class="rv">1.7.0-beta</span><time class="release-date" datetime="2026-11-20">Nov 20, 2026</time></span><span class="rn">USB connections on the timeline, online AI services</span></summary>
         <ul>
           <li><b>USB connections on the timeline:</b> a USB storage device now has a row for each time Windows recorded: first installed, first connected, last connected and last removed. Times that match share one row, and every row opens the device's record with its serial number, volume names, drive letters and users. Rebuild timeline adds the rows to cases processed by earlier versions, with no reprocessing.</li>
           <li><b>ChatGPT, Claude and Gemini for the AI assistant:</b> alongside Ollama and other local model servers, AI Investigation, Read chats with AI and Draft with AI can use an online service (OpenAI, Anthropic, Google, or any OpenAI-compatible address) with your own API key, for cases whose data may be shared. Checking pictures stays with a local model.</li>
           <li><b>Nothing goes online until the case allows it:</b> VESTIGEX shows where the data would go and what is sent (never the evidence files themselves) and asks the examiner to confirm before allowing a service for the case. Allowing, withdrawing and every use are recorded in the case's audit log, and API keys stay encrypted on the workstation.</li>
           <li><b>Fixed:</b> the email reading pane now scrolls, so long messages, HTML and the lower header lines can be read.</li>
         </ul>
-      </div>
-      <details class="rel-fold" data-n="0">
+      </details>
+      <details class="rel-fold" data-n="1">
         <summary><span class="meta"><span class="rv">1.6.0-beta</span><time class="release-date" datetime="2026-11-19">Nov 19, 2026</time></span><span class="rn">Asks before it updates, shows what is new</span></summary>
         <ul>
           <li><b>A question at start:</b> when a newer version exists, VESTIGEX names it, shows what is new in it and asks whether to update. One click on Update now downloads the files that changed, installs them and reopens VESTIGEX.</li>
@@ -734,7 +844,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
           <li><b>Fixed:</b> PDF reports and the user guide are printed more reliably, with a retry and a second browser as fallback.</li>
         </ul>
       </details>
-      <details class="rel-fold" data-n="1">
+      <details class="rel-fold" data-n="2">
         <summary><span class="meta"><span class="rv">1.5.0-beta</span><time class="release-date" datetime="2026-11-17">Nov 17, 2026</time></span><span class="rn">Built-in updater</span></summary>
         <ul>
           <li><b>VESTIGEX updates itself:</b> it checks for a new version when it starts, downloads only the files that changed while you keep working, then restarts into the new version. Every file is checked against a signed list, and a failed update puts the earlier version back. The check can be turned off for workstations without internet.</li>
@@ -742,7 +852,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
           <li><b>Fixed (Linux):</b> iPhone and iPad device support (pymobiledevice3) and macOS image parsing (mac_apt) were missing from the Linux 1.4.0-beta packages.</li>
         </ul>
       </details>
-      <details class="rel-fold" data-n="2">
+      <details class="rel-fold" data-n="3">
         <summary><span class="meta"><span class="rv">1.4.0-beta</span><time class="release-date" datetime="2026-11-17">Nov 17, 2026</time></span><span class="rn">Linux release and lateral movement export</span></summary>
         <ul>
           <li><b>VESTIGEX for Linux:</b> a 64-bit Linux build, installed per user with no root needed, in offline and online packages.</li>
@@ -750,7 +860,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
           <li><b>Fixed (1.3.1-beta):</b> BitLocker-encrypted volumes inside E01 images now open with their recovery key or password.</li>
         </ul>
       </details>
-      <details class="rel-fold" data-n="3">
+      <details class="rel-fold" data-n="4">
         <summary><span class="meta"><span class="rv">1.3.0-beta</span><time class="release-date" datetime="2026-10-31">Oct 31, 2026</time></span><span class="rn">Messaging apps, RSMF export and memory rootkit checks</span></summary>
         <ul>
           <li><b>Instagram and WhatsApp exports:</b> Instagram "Download Your Information" (JSON or HTML) and WhatsApp chat exports, with Direct messages and chats on the Messaging page and media indexed. Facebook and Instagram HTML exports are read too.</li>
@@ -762,7 +872,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
           <li><b>Fixed:</b> the deleted-file scan of very large NTFS volumes no longer runs out of memory, memory analysis steps after the registry steps no longer fail, the Timeline starts at its first row after a filter change, and Linux and macOS symbol downloads keep working after the symbol collection moved.</li>
         </ul>
       </details>
-      <details class="rel-fold" data-n="4">
+      <details class="rel-fold" data-n="5">
         <summary><span class="meta"><span class="rv">1.2.0-beta</span><time class="release-date" datetime="2026-10-22">Oct 22, 2026</time></span><span class="rn">Deeper memory analysis and evidence integrity</span></summary>
         <ul>
             <li><b>More from Windows memory:</b> files still in memory (extract them with hashes), handles and mutexes, hidden and tampered processes (hollowing, ghosting, masquerading), typed console commands, and UserAssist, Amcache, ShimCache and scheduled tasks read straight from RAM.</li>
@@ -774,7 +884,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>After updating:</b> process memory sources again to get the new memory categories, and rebuild existing timelines once to see the "assumed UTC" marks.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="5">
+      <details class="rel-fold" data-n="6">
         <summary><span class="meta"><span class="rv">1.1.5-beta</span><time class="release-date" datetime="2026-10-19">Oct 19, 2026</time></span><span class="rn">Faster chats and chat export</span></summary>
         <ul>
             <li><b>Large chats open in about a second:</b> phones with 100,000+ messages no longer take minutes to show the conversation list. Chats load as you scroll, and Load all shows the whole conversation at once.</li>
@@ -783,7 +893,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>Fixed:</b> console windows no longer flash open while event logs are processed.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="6">
+      <details class="rel-fold" data-n="7">
         <summary><span class="meta"><span class="rv">1.1.4-beta</span><time class="release-date" datetime="2026-10-16">Oct 16, 2026</time></span><span class="rn">Correct timeline times, relocate evidence</span></summary>
         <ul>
             <li><b>Timeline times fixed:</b> times recorded with a UTC offset (for example +08:00 web server logs) are now converted to UTC instead of shifting by the offset. A clear warning asks you to rebuild timelines made by earlier versions.</li>
@@ -792,7 +902,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>Fixed:</b> Cellebrite and other iPhone full file system extractions are recognised again, and timeline histograms handle daylight saving time.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="7">
+      <details class="rel-fold" data-n="8">
         <summary><span class="meta"><span class="rv">1.1.3-beta</span><time class="release-date" datetime="2026-10-15">Oct 15, 2026</time></span><span class="rn">Network and cloud evidence, new installers</span></summary>
         <ul>
             <li><b>PCAP, PCAPNG and Windows ETL captures:</b> conversations, DNS, HTTP, IPv6 and tunnelled traffic, TLS certificates with JA3/JA4, OS fingerprints, host and account names, rebuilt files, email, chat and VoIP calls you can play back, on a new Network page and in the Timeline.</li>
@@ -802,7 +912,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>Fixed:</b> processing could stop at the threat hunt on repeated Prefetch records, the Timeline date range now survives navigation, and the app no longer shows an old interface after an update.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="8">
+      <details class="rel-fold" data-n="9">
         <summary><span class="meta"><span class="rv">1.1.2-beta</span><time class="release-date" datetime="2026-10-11">Oct 11, 2026</time></span><span class="rn">Web server log parsing and timeline fixes</span></summary>
         <ul>
             <li><b>Rotated web logs supported:</b> .log.1, .log.2, .log.3, and onward.</li>
@@ -811,7 +921,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>Compact global date/time controls</b> with 24-hour time, optional seconds, and display timezone support.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="9">
+      <details class="rel-fold" data-n="10">
         <summary><span class="meta"><span class="rv">1.1.1-beta</span><time class="release-date" datetime="2026-10-10">Oct 10, 2026</time></span><span class="rn">Phones and fixes</span></summary>
         <ul>
             <li><b>Phone files are indexed</b> like any other evidence: File System, Media Analysis, hashes, keyword search, EXIF and GPS.</li>
@@ -820,7 +930,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>Sortable timeline columns</b>: under 0.2 s on 1.1 million entries.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="10">
+      <details class="rel-fold" data-n="11">
         <summary><span class="meta"><span class="rv">1.1.0-beta</span><time class="release-date" datetime="2026-10-09">Oct 9, 2026</time></span><span class="rn">Acquisition</span></summary>
         <ul>
             <li><b>Acquire a drive or USB drive</b> to a verified E01 or raw image.</li>
@@ -829,7 +939,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
             <li><b>Velociraptor offline collectors</b> and import of remote collections.</li>
           </ul>
       </details>
-      <details class="rel-fold" data-n="11">
+      <details class="rel-fold" data-n="12">
         <summary><span class="meta"><span class="rv">1.0.0-beta</span><time class="release-date" datetime="2026-10-08">Oct 8, 2026</time></span><span class="rn">First release</span></summary>
         <ul>
             <li><b>Windows desktop app</b> with a per-user installer and everything bundled.</li>
@@ -850,7 +960,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
       <div>
         <img class="on-dark" src="assets/vestigex-logo-dark.png" alt="VESTIGEX" width="117" height="26">
         <img class="on-light" src="assets/vestigex-logo-light.png" alt="VESTIGEX" width="117" height="26">
-        <div class="by"><span>Developed by <a href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener">Rodel Plasabas <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span><span class="mono" style="font-size:.8rem">Version 1.7.0-beta</span></div>
+        <div class="by"><span>Developed by <a href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener">Rodel Plasabas <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span><span class="mono" style="font-size:.8rem">Version 2.0.0</span></div>
       </div>
       <div class="ack">
         <h3>Acknowledgements</h3>
@@ -863,6 +973,73 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
 </footer>
 
 <script>
+(function () {
+  var root = document.documentElement, KEY = "vx-theme";
+  var buttons = document.querySelectorAll("[data-theme-set]");
+  function current() { try { return localStorage.getItem(KEY) || "system"; } catch (e) { return "system"; } }
+  function show(v) { for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-checked", buttons[i].getAttribute("data-theme-set") === v ? "true" : "false"); }
+  function apply(v) {
+    if (v === "light" || v === "dark") root.setAttribute("data-theme", v); else root.removeAttribute("data-theme");
+    try { if (v === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (e) {}
+    show(v);
+  }
+  show(current());
+  for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener("click", function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) { root.classList.add("theme-fade"); setTimeout(function () { root.classList.remove("theme-fade"); }, 400); }
+    apply(this.getAttribute("data-theme-set"));
+  });
+  var group = document.querySelector(".theme-pick");
+  if (group) group.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var list = Array.prototype.slice.call(buttons), at = list.indexOf(document.activeElement);
+    if (at < 0) return;
+    var next = list[(at + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+    next.focus(); next.click(); e.preventDefault();
+  });
+})();
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // sections reveal as they scroll into view; cards in a row follow one another
+  var groups = [".areas .area", ".flow", ".evt tbody tr", ".list-rows .row", ".stats .stat", ".facts .fact", ".req-grid .req", ".log > *", ".blk-head", ".ai-card", ".themes"];
+  groups.forEach(function (sel) {
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hasAttribute("data-reveal")) els[i].setAttribute("data-reveal", "");
+      if (sel !== ".log > *" && sel !== ".blk-head") els[i].style.setProperty("--d", Math.min(i, 6) * 0.07 + "s");
+    }
+  });
+  var steps = document.querySelectorAll(".flow .step");
+  for (var j = 0; j < steps.length; j++) steps[j].style.setProperty("--d", j * 0.15 + "s");
+  var reveal = document.querySelectorAll("[data-reveal]");
+  if (reduce || !("IntersectionObserver" in window)) {
+    for (var k = 0; k < reveal.length; k++) reveal[k].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    for (var m = 0; m < reveal.length; m++) io.observe(reveal[m]);
+  }
+  // the hunt numbers count up once
+  var nums = document.querySelectorAll(".stat b");
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var no = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      no.unobserve(e.target);
+      var el = e.target, end = parseInt(el.textContent.replace(/,/g, ""), 10), t0 = null;
+      if (!end) return;
+      function tick(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / 1100, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v.toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  for (var n = 0; n < nums.length; n++) no.observe(nums[n]);
+})();
 (function () {
   var rows = document.querySelectorAll('.rel-fold'), btn = document.querySelector('.log-more'), keep = 5;
   if (!btn || rows.length <= keep) return;
