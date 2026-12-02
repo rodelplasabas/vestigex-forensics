@@ -611,14 +611,14 @@ html.theme-fade, html.theme-fade * { transition: background-color .35s ease, col
       <table class="evt">
         <thead><tr><th>Source</th><th>Formats and inputs</th><th>Engine</th></tr></thead>
         <tbody>
-          <tr><td>Disk images</td><td><code>E01</code> <code>raw / dd</code> <code>VHD / VHDX</code> <code>VMDK</code> <code>QCOW2</code> and loose folders</td><td class="m">dissect</td></tr>
-          <tr><td>Triage collections</td><td>KAPE output, Velociraptor offline collections, event logs <code>.evtx</code>, IIS / Apache / Nginx logs</td><td class="m">evtx_dump, VESTIGEX parsers</td></tr>
-          <tr><td>Network captures <span class="pro">Pro</span></td><td><code>.pcap</code> <code>.pcapng</code> from Wireshark, tcpdump and similar tools, and Windows <code>.etl</code> traces from pktmon or netsh</td><td class="m">dpkt, dissect.etl, VESTIGEX parsers</td></tr>
+          <tr><td>Disk images</td><td><code>E01</code> <code>raw / dd</code> <code>VHD / VHDX</code> <code>VMDK</code> <code>QCOW2</code> and loose folders</td><td class="m">VESTIGEX disk reader (The Sleuth Kit, libyal)</td></tr>
+          <tr><td>Triage collections</td><td>KAPE output, Velociraptor offline collections, event logs <code>.evtx</code>, IIS / Apache / Nginx logs</td><td class="m">VESTIGEX parsers, python-evtx</td></tr>
+          <tr><td>Network captures <span class="pro">Pro</span></td><td><code>.pcap</code> <code>.pcapng</code> from Wireshark, tcpdump and similar tools, and Windows <code>.etl</code> traces from pktmon or netsh</td><td class="m">VESTIGEX parsers, dpkt</td></tr>
           <tr><td>Cloud <span class="pro">Pro</span></td><td>Provider returns (Facebook Download Your Information, Meta warrant returns and more), and AWS and Azure audit logs</td><td class="m">VESTIGEX parsers</td></tr>
           <tr><td>Memory</td><td>Windows memory images, hibernation files and page files</td><td class="m">VESTIGEX memory engine, Volatility 3</td></tr>
-          <tr><td>iPhone and Android</td><td>Full file system extractions, iTunes / Finder backups (encrypted too), Android logical collections</td><td class="m">iLEAPP, ALEAPP</td></tr>
-          <tr><td>macOS</td><td>Collected files and images, with Unified Logs as an option</td><td class="m">mac_apt</td></tr>
-          <tr><td>Linux</td><td>Images and collected files: logs, shell history, system information</td><td class="m">dissect</td></tr>
+          <tr><td>iPhone and Android</td><td>Full file system extractions, iTunes / Finder backups (encrypted too), Android logical collections</td><td class="m">VESTIGEX mobile parsers</td></tr>
+          <tr><td>macOS</td><td>Collected files and images, with Unified Logs as an option</td><td class="m">VESTIGEX parsers, mac_apt</td></tr>
+          <tr><td>Linux</td><td>Images and collected files: logs, shell history, system information</td><td class="m">VESTIGEX parsers</td></tr>
         </tbody>
       </table>
     </div>
@@ -964,7 +964,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .35s ease, col
       </div>
       <div class="ack">
         <h3>Acknowledgements</h3>
-        <p>VESTIGEX is built on open-source work, each part under its own licence: dissect, Volatility 3, mac_apt, ALEAPP and iLEAPP, evtx, Sigma and SigmaHQ rules, MITRE ATT&amp;CK, YARA, Whisper, RapidOCR, GeoNames, Ollama, pymobiledevice3, Android platform-tools, Velociraptor, SQLite, React, Vite and Electron. Map tiles © OpenStreetMap contributors.</p>
+        <p>VESTIGEX is built on open-source work, each part under its own licence: The Sleuth Kit, libyal, Volatility 3, mac_apt, python-evtx, dpkt, Sigma and SigmaHQ rules, MITRE ATT&amp;CK, YARA, Whisper, RapidOCR, GeoNames, Ollama, pymobiledevice3, Android platform-tools, SQLite, React, Vite and Electron. Map tiles © OpenStreetMap contributors.</p>
         <p>VESTIGEX supports investigations; it does not replace the examiner's judgment. Confirm significant findings before relying on them.</p>
       </div>
     </div>
