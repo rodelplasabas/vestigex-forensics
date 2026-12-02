@@ -247,13 +247,12 @@ section.blk { padding-block: 88px; }
 
 /* evidence table */
 .ev-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.evt { width: 100%; border-collapse: collapse; min-width: 640px; }
+.evt { width: 100%; border-collapse: collapse; min-width: 480px; }
 .evt th, .evt td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .evt tr:last-child td { border-bottom: 0; }
 .evt th { font: 500 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--steel); background: var(--raised); }
-.evt td:first-child { font-family: var(--display); font-weight: 500; white-space: nowrap; }
+.evt td:first-child { font-family: var(--display); font-weight: 500; white-space: nowrap; width: 1%; }
 .evt td { font-size: .92rem; }
-.evt td.m { color: var(--muted); }
 .evt code { font: 400 .84rem var(--mono); color: var(--fg); background: var(--raised); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 
 /* split sections (hunt, acquire, AI) */
@@ -609,16 +608,16 @@ html.theme-fade, html.theme-fade * { transition: background-color .35s ease, col
     </div>
     <div class="ev-scroll">
       <table class="evt">
-        <thead><tr><th>Source</th><th>Formats and inputs</th><th>Engine</th></tr></thead>
+        <thead><tr><th>Source</th><th>Formats and inputs</th></tr></thead>
         <tbody>
-          <tr><td>Disk images</td><td><code>E01</code> <code>raw / dd</code> <code>VHD / VHDX</code> <code>VMDK</code> <code>QCOW2</code> and loose folders</td><td class="m">VESTIGEX disk reader (The Sleuth Kit, libyal)</td></tr>
-          <tr><td>Triage collections</td><td>KAPE output, Velociraptor offline collections, event logs <code>.evtx</code>, IIS / Apache / Nginx logs</td><td class="m">VESTIGEX parsers, python-evtx</td></tr>
-          <tr><td>Network captures <span class="pro">Pro</span></td><td><code>.pcap</code> <code>.pcapng</code> from Wireshark, tcpdump and similar tools, and Windows <code>.etl</code> traces from pktmon or netsh</td><td class="m">VESTIGEX parsers, dpkt</td></tr>
-          <tr><td>Cloud <span class="pro">Pro</span></td><td>Provider returns (Facebook Download Your Information, Meta warrant returns and more), and AWS and Azure audit logs</td><td class="m">VESTIGEX parsers</td></tr>
-          <tr><td>Memory</td><td>Windows memory images, hibernation files and page files</td><td class="m">VESTIGEX memory engine, Volatility 3</td></tr>
-          <tr><td>iPhone and Android</td><td>Full file system extractions, iTunes / Finder backups (encrypted too), Android logical collections</td><td class="m">VESTIGEX mobile parsers</td></tr>
-          <tr><td>macOS</td><td>Collected files and images, with Unified Logs as an option</td><td class="m">VESTIGEX parsers, mac_apt</td></tr>
-          <tr><td>Linux</td><td>Images and collected files: logs, shell history, system information</td><td class="m">VESTIGEX parsers</td></tr>
+          <tr><td>Disk images</td><td><code>E01</code> <code>raw / dd</code> <code>VHD / VHDX</code> <code>VMDK</code> <code>QCOW2</code> and loose folders</td></tr>
+          <tr><td>Triage collections</td><td>KAPE output, Velociraptor offline collections, event logs <code>.evtx</code>, IIS / Apache / Nginx logs</td></tr>
+          <tr><td>Network captures <span class="pro">Pro</span></td><td><code>.pcap</code> <code>.pcapng</code> from Wireshark, tcpdump and similar tools, and Windows <code>.etl</code> traces from pktmon or netsh</td></tr>
+          <tr><td>Cloud <span class="pro">Pro</span></td><td>Provider returns (Facebook Download Your Information, Meta warrant returns and more), and AWS and Azure audit logs</td></tr>
+          <tr><td>Memory</td><td>Windows memory images, hibernation files and page files</td></tr>
+          <tr><td>iPhone and Android</td><td>Full file system extractions, iTunes / Finder backups (encrypted too), Android logical collections</td></tr>
+          <tr><td>macOS</td><td>Collected files and images, with Unified Logs as an option</td></tr>
+          <tr><td>Linux</td><td>Images and collected files: logs, shell history, system information</td></tr>
         </tbody>
       </table>
     </div>
@@ -963,8 +962,8 @@ html.theme-fade, html.theme-fade * { transition: background-color .35s ease, col
         <div class="by"><span>Developed by <a href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener">Rodel Plasabas <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span><span class="mono" style="font-size:.8rem">Version 2.0.0</span></div>
       </div>
       <div class="ack">
-        <h3>Acknowledgements</h3>
-        <p>VESTIGEX is built on open-source work, each part under its own licence: The Sleuth Kit, libyal, Volatility 3, mac_apt, python-evtx, dpkt, Sigma and SigmaHQ rules, MITRE ATT&amp;CK, YARA, Whisper, RapidOCR, GeoNames, Ollama, pymobiledevice3, Android platform-tools, SQLite, React, Vite and Electron. Map tiles © OpenStreetMap contributors.</p>
+        <h3>Licensing and contact</h3>
+        <p>VESTIGEX Community is free. VESTIGEX Pro is free for law enforcement, government CERTs and academic institutions, and licensed for commercial use. To ask about a Pro licence, email <a href="mailto:rfplasabas@vestigex-forensics.com">rfplasabas@vestigex-forensics.com</a>. Open-source notices are listed in the app under About.</p>
         <p>VESTIGEX supports investigations; it does not replace the examiner's judgment. Confirm significant findings before relying on them.</p>
       </div>
     </div>
