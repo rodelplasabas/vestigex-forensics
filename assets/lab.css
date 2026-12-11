@@ -106,3 +106,11 @@ body.lab{margin:0;background:var(--chalk);color:var(--ink);font:400 16px/1.55 va
 :root[data-theme=dark] .lab{--chalk:#1b2122;--sheet:#232a2b;--ink:#f2f3eb;--rule:#47504b;--sub:#bac4bc;--raised:#313b39}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lab{--chalk:#1b2122;--sheet:#232a2b;--ink:#f2f3eb;--rule:#47504b;--sub:#bac4bc;--raised:#313b39}}
 @media(max-width:790px){.lab .doc-body .pkg{display:block}.doc-body .pkg>*{margin-block:10px}}
+
+/* Edition text follows the reading surface in both explicit and system themes. */
+.lab .tbl .ed.pro,
+.lab .pro-tag {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lab .pro-tag { border-color: currentColor; }
