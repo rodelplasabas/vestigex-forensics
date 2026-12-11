@@ -106,9 +106,9 @@ function vx_rate_clear(string $bucket, string $key): void {
     });
 }
 
-// Downloads the form may hand out: release packages and the online updater on cdn.vestigex-forensics.com (and the old cdn.vestigex.app, which serves the same files).
+// Downloads the form may hand out: release packages on cdn.vestigex-forensics.com (and the old cdn.vestigex.app, which serves the same files).
 function vx_allowed_download(string $url): bool {
-    return (bool)preg_match('#^https://cdn\.vestigex(?:-forensics\.com|\.app)/(?:\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?|update)/[A-Za-z0-9._-]+\.(?:zip|tar\.gz)$#', $url);
+    return (bool)preg_match('#^https://cdn\.vestigex(?:-forensics\.com|\.app)/\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?/[A-Za-z0-9._-]+\.(?:zip|tar\.gz)$#', $url);
 }
 
 function vx_h($s): string {
