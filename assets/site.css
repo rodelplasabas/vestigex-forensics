@@ -296,3 +296,31 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
 .rel-fold:target summary .rv, .rel:target .rv { color: var(--accent-hi); }
 .rel-link { margin: -12px 0 20px 228px; font-size: .86rem; }
 @media (max-width: 640px) { .rel-link { margin-left: 0; } }
+
+/* inner pages */
+.page-h { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -.015em; }
+.nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-underline-offset: 6px; }
+.tour { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 72px; counter-reset: t; }
+.stop { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; align-items: start; padding-top: 32px; border-top: 1px solid var(--line); }
+.stop-text h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.stop-text h2::before { counter-increment: t; content: counter(t) ". "; color: var(--accent-hi); font-family: var(--mono); font-weight: 500; }
+.stop-text p { color: var(--muted); }
+.stop-shot { margin: 0; }
+.stop-shot a:first-child { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #171A1F; cursor: zoom-in; }
+.stop-shot img { width: 100%; height: auto; }
+.stop-shot figcaption { margin-top: 8px; font-size: .86rem; }
+#bookmark-dialog .stop-shot a:first-child { max-width: 530px; }
+@media (max-width: 860px) { .stop { grid-template-columns: minmax(0, 1fr); } .tour { gap: 48px; } }
+.res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.res-item { display: grid; gap: 6px; align-content: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--fg); }
+.res-item:hover { border-color: var(--accent); }
+.res-item b { color: var(--accent-hi); font-weight: 600; }
+.res-item span { color: var(--muted); font-size: .92rem; }
+@media (max-width: 860px) { .res { grid-template-columns: minmax(0, 1fr); } }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 8px 0 0; }
+.facts > div { border-top: 2px solid var(--accent); padding-top: 14px; }
+.facts dt { font-weight: 600; margin-bottom: 6px; }
+.facts dd { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+.tbl-stack td[data-k="Inputs"]::before, .tbl-stack td[data-k="Sent"]::before { content: none; }
+.tbl td code { overflow-wrap: anywhere; }

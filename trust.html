@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trust and data handling – VESTIGEX</title>
+<meta name="description" content="What VESTIGEX does with evidence, what each case records, and what it sends over the internet and when.">
+<link rel="canonical" href="https://vestigex-forensics.com/trust.html">
+<meta name="theme-color" content="#111317">
+<link rel="icon" type="image/png" href="assets/vestigex-mark-dark.png">
+<script>try{var t=localStorage.getItem("vx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site-forms.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="VESTIGEX home">
+      <img class="on-dark" src="assets/vestigex-logo-dark.png" alt="VESTIGEX Digital Forensics &amp; Investigation Platform" width="126" height="28">
+      <img class="on-light" src="assets/vestigex-logo-light.png" alt="VESTIGEX Digital Forensics &amp; Investigation Platform" width="126" height="28">
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#sample-case">Sample case</a>
+      <a href="tour.html">Tour</a>
+      <a href="index.html#evidence">Evidence</a>
+      <a href="index.html#editions">Editions</a>
+      <a href="resources.html">Resources</a>
+      <a class="social" href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener" aria-label="Rodel Plasabas on LinkedIn" title="Rodel Plasabas on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="lbl">LinkedIn</span></a>
+      <a class="social" href="https://discord.gg/9P9mwbh7GY" target="_blank" rel="noopener noreferrer" aria-label="Join VESTIGEX on Discord" title="Join VESTIGEX on Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0c-.17-.38-.41-.87-.62-1.25a19.7 19.7 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.02 3.09c.46-.63.87-1.3 1.23-2a13.1 13.1 0 0 1-1.92-.99l.45-.35c3.93 1.79 8.18 1.79 12.06 0l.45.35a13.1 13.1 0 0 1-1.92.99c.36.7.77 1.36 1.23 1.99a19.8 19.8 0 0 0 6.03-3.08c.5-5.18-.84-9.68-3.55-13.69zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.34-.96 2.42-2.16 2.42zm7.98 0c-1.19 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.17 1.1 2.15 2.42c0 1.34-.94 2.42-2.15 2.42z"/></svg><span class="lbl">Discord</span></a>
+      <div class="theme-pick" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-checked="true" title="Match your system"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="sr">System</span></button>
+        <button type="button" role="radio" data-theme-set="light" aria-checked="false" title="Light"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr">Light</span></button>
+        <button type="button" role="radio" data-theme-set="dark" aria-checked="false" title="Dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="sr">Dark</span></button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="https://license.vestigex-forensics.com/portal">Client sign-in</a>
+      <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="trh">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1 id="trh" class="page-h">Trust and data handling</h1>
+      <p class="lede">What VESTIGEX does with evidence, what it records, and what it sends over the internet and when. Everything here is how VESTIGEX 2.2.0 behaves as described in the user guide.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Evidence</dt><dd>Stays on the workstation. Images and folders are opened read-only and never modified or copied.</dd></div>
+      <div><dt>Case data online</dt><dd>Only if you allow an online AI service for that case (VESTIGEX Pro), and never the evidence files.</dd></div>
+      <div><dt>What is recorded</dt><dd>Every examiner action, in a hash-chained audit log kept with the case.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="integrity" aria-labelledby="ih">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ih">Evidence integrity</h2></div>
+    <div class="tbl-scroll tbl-stack">
+      <table class="tbl tbl-ev">
+        <thead><tr><th scope="col">Step</th><th scope="col">What VESTIGEX does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Intake hash</th><td>Before reading a source, VESTIGEX hashes it with MD5 and SHA-256, disk images as one stream over all segments. If the evidence cannot be read to the end for this hash, the source is not processed and the failure is written to the audit log.</td></tr>
+          <tr><th scope="row">E01 acquisition hash</th><td>For an <code>E01</code> from FTK Imager, EnCase, libewf or VESTIGEX, the hash the imaging tool stored is recomputed over the media inside the image. The evidence register shows whether it matches, does not match, or none was stored, and the result goes to the audit log and the report.</td></tr>
+          <tr><th scope="row">Acquisition</th><td>Each acquisition starts by recording the legal basis, reference and who authorized it. Only a verified image or backup is added as a data source.</td></tr>
+          <tr><th scope="row">Moved evidence</th><td>A data source pointed at a new location is accepted only if its MD5 and SHA-256 match the intake hashes, and the change is logged.</td></tr>
+          <tr><th scope="row">Time zones</th><td>Times stored without a zone are marked "assumed UTC". A zone suggested from the registry is applied only after the examiner confirms it, and the decision is logged.</td></tr>
+          <tr><th scope="row">Write protection</th><td>The software write blocker uses the operating system's own protection. It is not a validated hardware write blocker, and the acquisition record says which was used.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="records" aria-labelledby="rch">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="rch">What the case records</h2></div>
+    <div class="tbl-scroll tbl-stack">
+      <table class="tbl tbl-ev">
+        <thead><tr><th scope="col">Record</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audit log</th><td>Every examiner action with its time in UTC, the examiner and details: case opened and closed, sources added, jobs and results, bookmarks, exports and reports. Each entry stores the hash of the one before it, so an edited or deleted entry is detected.</td></tr>
+          <tr><th scope="row">Reports and exports</th><td>Every report is saved in the case's reports folder and its SHA-256 is written to the audit log. Export investigation adds a manifest with the SHA-256 and MD5 of every file and gives the SHA-256 of the zip itself.</td></tr>
+          <tr><th scope="row">Components</th><td>ATT&amp;CK, Sigma rules, symbols, tools and models are listed with their versions. Changes are written to the open case's audit log, reports list the versions in use, and most media models change only when you import one, so results stay reproducible.</td></tr>
+          <tr><th scope="row">AI-drafted text</th><td>When Draft with AI writes the examiner's summary, the report states that AI assisted unless the examiner marks it as rewritten.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="network" aria-labelledby="nh">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="nh">What goes over the internet</h2>
+      <p class="lede">VESTIGEX works without a connection. These are the times it connects by itself; component and model updates under Settings &gt; Components download only when you press Check or Update, and can be imported from a file instead.</p>
+    </div>
+    <div class="tbl-scroll tbl-stack">
+      <table class="tbl tbl-ev">
+        <thead><tr><th scope="col">When</th><th scope="col">What is sent</th><th scope="col">How to avoid it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Update check at start</th><td data-k="Sent">VESTIGEX asks the update server which version is current, and asks before it updates. Files are checked against a signed list and a failed update rolls back.</td><td data-k="To avoid it">Turn the check off in Settings; update with the offline packages.</td></tr>
+          <tr><th scope="row">Symbol files</th><td data-k="Sent">The first memory image of each Windows build downloads that kernel's symbol file once from Microsoft's public symbol server.</td><td data-k="To avoid it">Import the <code>.pdb</code> under Settings &gt; Memory analysis.</td></tr>
+          <tr><th scope="row">Pro activation</th><td data-k="Sent">Only the licence ID, the licence file's signature, a one-way hash of the computer's identity, the name you give the computer, and the VESTIGEX version and edition. No case data, user names or usage data. Once a day, if online, it checks the activation is still active.</td><td data-k="To avoid it">Offline activation with a request file. Without a connection VESTIGEX keeps working.</td></tr>
+          <tr><th scope="row" id="ai">Online AI (Pro)</th><td data-k="Sent">Your questions and what the model reads to answer them (findings, events, file names and paths, chat and email text, artifact records) go to the service you chose. Never the evidence files. Nothing is sent until you allow that service for the case, and allowing, withdrawing and every use are in the audit log.</td><td data-k="To avoid it">Use a local model (Ollama, LM Studio, llama.cpp). Picture checks always use a local model.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">API keys for online AI are stored encrypted on the workstation for your Windows account, never in a case, report or installer. What an online service does with the data it receives is set by its terms and your account with it.</p>
+  </div>
+</section>
+
+<section class="sec" id="where" aria-labelledby="wh">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="wh">Where things are kept</h2></div>
+    <div class="tbl-scroll tbl-stack">
+      <table class="tbl tbl-ev">
+        <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Program</th><td><code>%LOCALAPPDATA%\Programs\VESTIGEX</code> · Linux <code>~/.local/share/vestigex</code></td></tr>
+          <tr><th scope="row">Accounts, settings, hash sets, YARA rules</th><td><code>%LOCALAPPDATA%\Programs\VESTIGEX\backend\data</code> · Linux <code>~/.local/share/vestigex/backend/data</code></td></tr>
+          <tr><th scope="row">A case</th><td>The folder you chose: <code>case.vestigex</code>, <code>vestigex.db</code>, reports and caches</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">This page is about the software. For this website, see the <a href="privacy.html">privacy notice</a>. VESTIGEX supports investigations; it does not replace the examiner's judgment.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="on-dark" src="assets/vestigex-logo-dark.png" alt="VESTIGEX" width="117" height="26">
+        <img class="on-light" src="assets/vestigex-logo-light.png" alt="VESTIGEX" width="117" height="26">
+        <div class="by"><span>Every trace, examined.</span><span>Developed by <a href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener">Rodel Plasabas</a></span><span class="mono" style="font-size:.82rem">Version 2.2.0</span></div>
+      </div>
+      <div class="ack">
+        <h3>Licensing and contact</h3>
+        <p>VESTIGEX Community is free. VESTIGEX Pro is free for law enforcement, government CERTs and academic institutions, and licensed for commercial use. To ask about a Pro licence, email <a href="mailto:rfplasabas@vestigex-forensics.com">rfplasabas@vestigex-forensics.com</a>. Licensed clients sign in at the <a href="https://license.vestigex-forensics.com/portal">client portal</a>. Open-source notices are listed in the app under About.</p>
+        <p>VESTIGEX supports investigations; it does not replace the examiner's judgment. Confirm significant findings before relying on them.</p>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> VESTIGEX. All rights reserved.</span><span><a href="tour.html">Tour</a> · <a href="resources.html">Resources</a> · <a href="trust.html">Trust and data handling</a> · <a href="releases.html">Release history</a> · <a href="privacy.html">Privacy notice</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/site-forms.js" defer></script>
+</body>
+</html>
