@@ -284,3 +284,15 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
   .rec td { border: 0; padding: 3px 0; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; overflow-wrap: anywhere; }
   .rec td::before { content: attr(data-k); color: var(--muted); font-family: var(--sans); font-size: .82rem; }
 }
+
+/* free tools */
+.free { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.free > div { border-top: 2px solid var(--ok); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+.free p { color: var(--muted); font-size: .95rem; }
+@media (max-width: 860px) { .free { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.rv-link { color: inherit; text-decoration: none; }
+.rv-link:hover { text-decoration: underline; }
+.rel:target, .rel-fold:target { scroll-margin-top: 80px; }
+.rel-fold:target summary .rv, .rel:target .rv { color: var(--accent-hi); }
+.rel-link { margin: -12px 0 20px 228px; font-size: .86rem; }
+@media (max-width: 640px) { .rel-link { margin-left: 0; } }

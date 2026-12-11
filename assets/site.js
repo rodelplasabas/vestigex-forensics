@@ -64,6 +64,22 @@
   });
 })();
 
+/* A link to one release (releases.html#v2.1.0) opens and shows that release. */
+(function () {
+  function show() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains("rel-fold")) return;
+    var rows = document.querySelectorAll(".rel-fold"), more = document.querySelector(".log-more");
+    if (el.hidden) { for (var i = 0; i < rows.length; i++) rows[i].hidden = false; if (more) more.hidden = true; }
+    el.open = true;
+    el.scrollIntoView();
+  }
+  show();
+  window.addEventListener("hashchange", show);
+})();
+
 (function () {
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
