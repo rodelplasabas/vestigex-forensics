@@ -118,3 +118,26 @@ body.lab{margin:0;background:var(--chalk);color:var(--ink);font:400 16px/1.55 va
 
 /* The caption link is not the screenshot frame: only the first direct link gets the dark frame. */
 .lab .stop-shot figcaption a{display:inline;border:0;border-radius:0;background:none;overflow:visible;cursor:pointer;color:var(--ink);font-weight:500}
+
+/* Glass black: a black page with soft light behind frosted, see-through panels.
+   Text tokens match Dark; panel tokens are translucent, so anything that used
+   --sheet as a text colour on a light chip gets solid black text below. */
+:root[data-theme=glass]{color-scheme:dark;background:#000}
+:root[data-theme=glass] .lab{--chalk:#000;--sheet:rgba(255,255,255,.055);--ink:#f4f4f4;--rule:rgba(255,255,255,.15);--sub:#c6c6c6;--raised:rgba(255,255,255,.1);--accent:#d9ad4a;--accent-hi:#efcc7d;--accent-ink:#171a18;--steel:#acacac;--sev-high:#e8875c;--sev-med:#dcb850;--ok:#5cbf95;--glass-solid:rgba(16,16,16,.82);--glass-blur:blur(18px) saturate(140%)}
+:root[data-theme=glass] body.lab{background:radial-gradient(1100px 680px at 88% -8%,rgba(234,189,85,.17),transparent 62%),radial-gradient(900px 620px at -12% 38%,rgba(150,150,165,.13),transparent 60%),radial-gradient(1000px 700px at 55% 112%,rgba(234,189,85,.09),transparent 62%),#000;background-attachment:fixed}
+:root[data-theme=glass] .lab .mast{background:rgba(0,0,0,.55);border-bottom-color:rgba(255,255,255,.12);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+:root[data-theme=glass] .mast-hero,:root[data-theme=glass] .specimen{background:transparent}
+:root[data-theme=glass] .specimen::after{background:linear-gradient(90deg,#000,transparent 22%),linear-gradient(0deg,rgba(0,0,0,.85),transparent 18%)}
+:root[data-theme=glass] .release-line,:root[data-theme=glass] .case-feature,:root[data-theme=glass] .inspection,:root[data-theme=glass] .instrument,:root[data-theme=glass] .evidence-band,:root[data-theme=glass] .res-item,:root[data-theme=glass] .lab .doc-body .pkg{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+:root[data-theme=glass] .release-line{background:rgba(255,255,255,.045);border-top-color:rgba(255,255,255,.12)}
+:root[data-theme=glass] .case-feature{background:rgba(255,255,255,.04);border-block:1px solid rgba(255,255,255,.1)}
+:root[data-theme=glass] .inspection{background:rgba(255,255,255,.06)}
+:root[data-theme=glass] .inspection .screen,:root[data-theme=glass] .stop-shot>a:first-child{background:#0a0a0a;border-color:rgba(255,255,255,.16)}
+:root[data-theme=glass] .instrument,:root[data-theme=glass] .res-item{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35)}
+:root[data-theme=glass] .lab .end{background:rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+:root[data-theme=glass] .end select{background:rgba(255,255,255,.08);color:#f4f4f4;border-color:rgba(255,255,255,.3)}
+:root[data-theme=glass] .end select option{background:#111;color:#f4f4f4}
+:root[data-theme=glass] .stage-list button[aria-pressed="true"],:root[data-theme=glass] .filters button[aria-pressed=true],:root[data-theme=glass] .doc-body .btn-primary,:root[data-theme=glass] .doc-body .pkg .btn-primary{color:#000}
+:root[data-theme=glass] .vx-dlg,:root[data-theme=glass] .vx-notice,:root[data-theme=glass] .lightbox,:root[data-theme=glass] .lightbox .lb-bar,:root[data-theme=glass] .mast-links.visible{background:var(--glass-solid);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+:root[data-theme=glass] .vx-field input{background:rgba(0,0,0,.5)}
+:root[data-theme=glass] .vx-dlg::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
