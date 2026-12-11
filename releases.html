@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Release history – VESTIGEX</title>
+<meta name="description" content="Every VESTIGEX release with its date and what changed, from 1.0.0 to the current version.">
+<link rel="canonical" href="https://vestigex-forensics.com/releases.html">
+<meta name="theme-color" content="#111317">
+<link rel="icon" type="image/png" href="assets/vestigex-mark-dark.png">
+<script>try{var t=localStorage.getItem("vx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site-forms.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="VESTIGEX home">
+      <img class="on-dark" src="assets/vestigex-logo-dark.png" alt="VESTIGEX Digital Forensics &amp; Investigation Platform" width="126" height="28">
+      <img class="on-light" src="assets/vestigex-logo-light.png" alt="VESTIGEX Digital Forensics &amp; Investigation Platform" width="126" height="28">
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#sample-case">Sample case</a>
+      <a href="index.html#evidence">Evidence</a>
+      <a href="index.html#editions">Editions</a>
+      <a href="releases.html" aria-current="page">Release history</a>
+      <a class="social" href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener" aria-label="Rodel Plasabas on LinkedIn" title="Rodel Plasabas on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="lbl">LinkedIn</span></a>
+      <a class="social" href="https://discord.gg/9P9mwbh7GY" target="_blank" rel="noopener noreferrer" aria-label="Join VESTIGEX on Discord" title="Join VESTIGEX on Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0c-.17-.38-.41-.87-.62-1.25a19.7 19.7 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.02 3.09c.46-.63.87-1.3 1.23-2a13.1 13.1 0 0 1-1.92-.99l.45-.35c3.93 1.79 8.18 1.79 12.06 0l.45.35a13.1 13.1 0 0 1-1.92.99c.36.7.77 1.36 1.23 1.99a19.8 19.8 0 0 0 6.03-3.08c.5-5.18-.84-9.68-3.55-13.69zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.34-.96 2.42-2.16 2.42zm7.98 0c-1.19 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.17 1.1 2.15 2.42c0 1.34-.94 2.42-2.15 2.42z"/></svg><span class="lbl">Discord</span></a>
+      <div class="theme-pick" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-checked="true" title="Match your system"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="sr">System</span></button>
+        <button type="button" role="radio" data-theme-set="light" aria-checked="false" title="Light"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr">Light</span></button>
+        <button type="button" role="radio" data-theme-set="dark" aria-checked="false" title="Dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="sr">Dark</span></button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="https://license.vestigex-forensics.com/portal">Client sign-in</a>
+      <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="rh">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1 id="rh" style="font-size:clamp(1.9rem,3.4vw,2.6rem)">Release history</h1>
+      <p class="lede">Every VESTIGEX release, newest first. The current version is 2.2.0; <a href="index.html#download">download it here</a>.</p>
+    </div>
+    <div class="log">
+      <div class="rel">
+        <div><div class="rv">2.2.0</div><time class="release-date" datetime="2026-12-09">December 9, 2026</time><div class="rn">Threat hunting free in Community; remote access in Lateral Movement</div></div>
+        <ul>
+          <li><b>Threat hunting is now in VESTIGEX Community:</b> IOC sweeps, Lateral Movement, the Process Inspector, the memory rootkit views and the detection rules on memory records are in both editions. Cloud and firewall log analysis stay in Pro.</li>
+          <li><b>Remote access in Lateral Movement:</b> SSH, VNC, TeamViewer, AnyDesk, WinRM and outbound RDP, read from what the computers keep (logs, shell history, PuTTY and the registry), on the graph, in the findings and on the timeline.</li>
+          <li><b>View email attachments inside VESTIGEX:</b> pictures, PDFs, Office documents and text open in a window without exporting them.</li>
+          <li><b>Keyword index of unallocated space and slack:</b> a new processing option puts the text of free clusters, unpartitioned space and file and volume slack into the keyword index, so later searches find hits there too.</li>
+          <li><b>A user guide with pictures:</b> screenshots throughout and a new chapter on photo and video forensics. VESTIGEX Pro now installs practice samples with exercises and answers.</li>
+          <li><b>Fixed:</b> photos, videos and voice notes in phone chats now show in the chat, Viber Desktop attachments say what was sent, the iPhone IMEI shows as a number, and super resolution of a large region works.</li>
+        </ul>
+      </div>
+      <details class="rel-fold" data-n="0">
+        <summary><span class="meta"><span class="rv">2.1.0</span><time class="release-date" datetime="2026-12-07">Dec 7, 2026</time></span><span class="rn">Software write blocker, Sophos firewall logs, find objects in video</span></summary>
+        <ul>
+          <li><b>Software write blocker:</b> for examiners without a hardware write blocker, VESTIGEX switches the computer's own write protection on before an evidence drive is connected, can make a drive read-only, and checks it. It is the operating system's protection, not a validated hardware blocker, and the window says so.</li>
+          <li><b>Refined Results without repeated findings:</b> Threat Hunt findings are no longer listed twice, and administrators can change the checks each case type runs or add their own.</li>
+          <li><b>Sophos firewall logs (Pro):</b> Sophos Firewall and Sophos UTM logs as evidence, with a Firewall Logs page and 15 detection rules.</li>
+          <li><b>Find objects in video (Pro):</b> people, vehicles and other objects followed as tracks, time spent in drawn areas, line crossings, a heatmap, and number plates read from vehicle tracks.</li>
+          <li><b>More enhancement tools (Pro):</b> curved motion deblur, deblur inside an area, linear light, an iterative deblur method, geometry checks for shadows and reflections, and pictures taken out of PDFs.</li>
+          <li><b>More artifacts where they belong (Pro):</b> what More artifacts finds on a computer now shows on OS Artifacts, Web History, Messaging and Email.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="1">
+        <summary><span class="meta"><span class="rv">2.0.0</span><time class="release-date" datetime="2026-12-02">Dec 2, 2026</time></span><span class="rn">Two editions; fingerprints, provider returns, vehicles and more computer artifacts</span></summary>
+        <ul>
+          <li><b>VESTIGEX Community and VESTIGEX Pro:</b> Community is free and covers disk images, file systems, carving, keyword search, computer artifacts, e-mail, phone extractions, memory analysis, the timeline and the HTML, PDF and Excel reports. Pro adds acquisition, threat hunting, media forensics, every AI feature and remote collection, with a licence checked offline. Pro features show in Community with a lock.</li>
+          <li><b>A case report for any kind of case:</b> your own summary first, then Key evidence (your bookmarks with notes), a new Chronology, and the automated detections marked as leads. A bookmark now takes a note and tags.</li>
+          <li><b>Phone files in File System:</b> the files of iTunes / Finder backups and of .tar.gz extractions are listed, typed, hashed and searchable like those of any other source.</li>
+          <li><b>Keyword search finds data types by itself:</b> e-mail addresses, URLs, IP addresses, phone and payment card numbers, unallocated space included, with a faster native search.</li>
+          <li><b>Memory analysis with VESTIGEX's own engine</b> for Windows Vista and later, with Volatility 3 as the fallback.</li>
+          <li><b>New in Pro:</b> face match, image and video forensics, AWS and Azure cloud log analysis, fingerprint examination, provider returns, vehicles and more computer artifacts, and the VESTIGEX Agent for remote Windows, Linux and macOS computers.</li>
+          <li><b>New address:</b> the website, downloads and licence activation move to vestigex-forensics.com; the old addresses keep working.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="2">
+        <summary><span class="meta"><span class="rv">1.7.0-beta</span><time class="release-date" datetime="2026-11-20">Nov 20, 2026</time></span><span class="rn">USB connections on the timeline, online AI services</span></summary>
+        <ul>
+          <li><b>USB connections on the timeline:</b> a USB storage device now has a row for each time Windows recorded: first installed, first connected, last connected and last removed. Times that match share one row, and every row opens the device's record with its serial number, volume names, drive letters and users. Rebuild timeline adds the rows to cases processed by earlier versions, with no reprocessing.</li>
+          <li><b>ChatGPT, Claude and Gemini for the AI assistant:</b> alongside Ollama and other local model servers, AI Investigation, Read chats with AI and Draft with AI can use an online service (OpenAI, Anthropic, Google, or any OpenAI-compatible address) with your own API key, for cases whose data may be shared. Checking pictures stays with a local model.</li>
+          <li><b>Nothing goes online until the case allows it:</b> VESTIGEX shows where the data would go and what is sent (never the evidence files themselves) and asks the examiner to confirm before allowing a service for the case. Allowing, withdrawing and every use are recorded in the case's audit log, and API keys stay encrypted on the workstation.</li>
+          <li><b>Fixed:</b> the email reading pane now scrolls, so long messages, HTML and the lower header lines can be read.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="3">
+        <summary><span class="meta"><span class="rv">1.6.0-beta</span><time class="release-date" datetime="2026-11-19">Nov 19, 2026</time></span><span class="rn">Asks before it updates, shows what is new</span></summary>
+        <ul>
+          <li><b>A question at start:</b> when a newer version exists, VESTIGEX names it, shows what is new in it and asks whether to update. One click on Update now downloads the files that changed, installs them and reopens VESTIGEX.</li>
+          <li><b>What is new after an update:</b> after the restart, VESTIGEX shows the version it was updated to and the changelog of every version in between.</li>
+          <li><b>Fixed (1.5.1-beta):</b> an E01 image with other files of the same name beside it (notes, logs) failed to load on Windows and never asked for its BitLocker key. Add evidence now says when an image has a locked BitLocker volume.</li>
+          <li><b>Fixed:</b> PDF reports and the user guide are printed more reliably, with a retry and a second browser as fallback.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="4">
+        <summary><span class="meta"><span class="rv">1.5.0-beta</span><time class="release-date" datetime="2026-11-17">Nov 17, 2026</time></span><span class="rn">Built-in updater</span></summary>
+        <ul>
+          <li><b>VESTIGEX updates itself:</b> it checks for a new version when it starts, downloads only the files that changed while you keep working, then restarts into the new version. Every file is checked against a signed list, and a failed update puts the earlier version back. The check can be turned off for workstations without internet.</li>
+          <li><b>Online updater for earlier versions:</b> one small download brings any earlier installation, on Windows or Linux, to the current release, and repairs an installation with missing or damaged program files.</li>
+          <li><b>Fixed (Linux):</b> iPhone and iPad device support (pymobiledevice3) and macOS image parsing (mac_apt) were missing from the Linux 1.4.0-beta packages.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="5">
+        <summary><span class="meta"><span class="rv">1.4.0-beta</span><time class="release-date" datetime="2026-11-17">Nov 17, 2026</time></span><span class="rn">Linux release and lateral movement export</span></summary>
+        <ul>
+          <li><b>VESTIGEX for Linux:</b> a 64-bit Linux build, installed per user with no root needed, in offline and online packages.</li>
+          <li><b>Lateral movement export:</b> save the lateral movement analysis as a self-contained HTML report with the movement graph, a register of every connection, and the findings.</li>
+          <li><b>Fixed (1.3.1-beta):</b> BitLocker-encrypted volumes inside E01 images now open with their recovery key or password.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="6">
+        <summary><span class="meta"><span class="rv">1.3.0-beta</span><time class="release-date" datetime="2026-10-31">Oct 31, 2026</time></span><span class="rn">Messaging apps, RSMF export and memory rootkit checks</span></summary>
+        <ul>
+          <li><b>Instagram and WhatsApp exports:</b> Instagram "Download Your Information" (JSON or HTML) and WhatsApp chat exports, with Direct messages and chats on the Messaging page and media indexed. Facebook and Instagram HTML exports are read too.</li>
+          <li><b>Signal Desktop and Telegram Desktop:</b> Signal's encrypted database opens read-only with its key (or a key you enter when Windows protects it), with replies, reactions, edits and deleted messages. Telegram Desktop installations and chat exports are read.</li>
+          <li><b>RSMF export:</b> save chats from phones, computer apps and cloud exports in Relativity Short Message Format 2.0 for eDiscovery review, one file per conversation, with hashes in the audit log.</li>
+          <li><b>Rootkit checks in memory:</b> system call and interrupt tables, kernel callbacks, driver hooks, hidden modules and threads, ETW and ntdll patches on Windows; syscall, network and keyboard hooks and hidden modules and processes on Linux. Each finding is marked strong or a lead, and every check says what it looked at.</li>
+          <li><b>More from Windows memory:</b> token privileges and SIDs of every process, with SeDebugPrivilege use and token stealing flagged, plus kernel callbacks and kernel modules. Intel macOS memory images are analysed too.</li>
+          <li><b>Threat hunt rules</b> for PHP2Shell and Node2Shell exploitation and crashes on Windows, Linux and web server logs.</li>
+          <li><b>Fixed:</b> the deleted-file scan of very large NTFS volumes no longer runs out of memory, memory analysis steps after the registry steps no longer fail, the Timeline starts at its first row after a filter change, and Linux and macOS symbol downloads keep working after the symbol collection moved.</li>
+        </ul>
+      </details>
+      <details class="rel-fold" data-n="7">
+        <summary><span class="meta"><span class="rv">1.2.0-beta</span><time class="release-date" datetime="2026-10-22">Oct 22, 2026</time></span><span class="rn">Deeper memory analysis and evidence integrity</span></summary>
+        <ul>
+            <li><b>More from Windows memory:</b> files still in memory (extract them with hashes), handles and mutexes, hidden and tampered processes (hollowing, ghosting, masquerading), typed console commands, and UserAssist, Amcache, ShimCache and scheduled tasks read straight from RAM.</li>
+            <li><b>Search a process's memory</b> for text in its own large panel, with process and kernel matches labelled apart, and <b>browse registry hives in memory</b> key by key, including keys that never reach disk.</li>
+            <li><b>Linux memory</b> with offline symbols, a full malfind rule, YARA over memory, a per-image analysis log, and faster multicore analysis.</li>
+            <li><b>Carving</b> now recovers about 30 more file types, and <b>bulk_extractor</b> runs from the app with ready-made profiles.</li>
+            <li><b>Evidence integrity:</b> the acquisition hash stored in any E01 (VESTIGEX, FTK Imager, EnCase) is checked against its media, the custody log's end is anchored so deleted entries are detected, and evidence that can't be hashed is not processed.</li>
+            <li><b>Time zones:</b> timeline entries whose source time had no zone are marked "assumed UTC", and a zone suggested from the registry is applied only after the examiner confirms it, with the decision logged.</li>
+            <li><b>After updating:</b> process memory sources again to get the new memory categories, and rebuild existing timelines once to see the "assumed UTC" marks.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="8">
+        <summary><span class="meta"><span class="rv">1.1.5-beta</span><time class="release-date" datetime="2026-10-19">Oct 19, 2026</time></span><span class="rn">Faster chats and chat export</span></summary>
+        <ul>
+            <li><b>Large chats open in about a second:</b> phones with 100,000+ messages no longer take minutes to show the conversation list. Chats load as you scroll, and Load all shows the whole conversation at once.</li>
+            <li><b>Export a whole chat</b> to HTML, PDF or CSV, with every message, its time zone and record number. The file is saved to Reports and its SHA-256 is logged.</li>
+            <li><b>Duplicate WhatsApp messages:</b> messages stored twice (WhatsApp can keep a contact's chat under two IDs) are shown once, marked "2 copies", with both records kept.</li>
+            <li><b>Fixed:</b> console windows no longer flash open while event logs are processed.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="9">
+        <summary><span class="meta"><span class="rv">1.1.4-beta</span><time class="release-date" datetime="2026-10-16">Oct 16, 2026</time></span><span class="rn">Correct timeline times, relocate evidence</span></summary>
+        <ul>
+            <li><b>Timeline times fixed:</b> times recorded with a UTC offset (for example +08:00 web server logs) are now converted to UTC instead of shifting by the offset. A clear warning asks you to rebuild timelines made by earlier versions.</li>
+            <li><b>Per-source time settings:</b> correct a source's clock offset or set the zone for times recorded without one. Changes are logged and shown in the report.</li>
+            <li><b>Relocate moved evidence:</b> point a missing data source at its new location; VESTIGEX accepts it only if the MD5 and SHA-256 match the intake hashes, and logs the change.</li>
+            <li><b>Fixed:</b> Cellebrite and other iPhone full file system extractions are recognised again, and timeline histograms handle daylight saving time.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="10">
+        <summary><span class="meta"><span class="rv">1.1.3-beta</span><time class="release-date" datetime="2026-10-15">Oct 15, 2026</time></span><span class="rn">Network and cloud evidence, new installers</span></summary>
+        <ul>
+            <li><b>PCAP, PCAPNG and Windows ETL captures:</b> conversations, DNS, HTTP, IPv6 and tunnelled traffic, TLS certificates with JA3/JA4, OS fingerprints, host and account names, rebuilt files, email, chat and VoIP calls you can play back, on a new Network page and in the Timeline.</li>
+            <li><b>Facebook and Meta warrant returns:</b> a new Cloud section reads Download Your Information exports and warrant returns, with Messenger chats on the Messaging page.</li>
+            <li><b>Safer exports:</b> programs and scripts written to the case folder get a .bin extension so they can't run by accident; VESTIGEX keeps the original name.</li>
+            <li><b>Three ways to install:</b> offline, online with a download manager, and an in-place update from 1.1.2-beta that verifies every file and rolls back on failure.</li>
+            <li><b>Fixed:</b> processing could stop at the threat hunt on repeated Prefetch records, the Timeline date range now survives navigation, and the app no longer shows an old interface after an update.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="11">
+        <summary><span class="meta"><span class="rv">1.1.2-beta</span><time class="release-date" datetime="2026-10-11">Oct 11, 2026</time></span><span class="rn">Web server log parsing and timeline fixes</span></summary>
+        <ul>
+            <li><b>Rotated web logs supported:</b> .log.1, .log.2, .log.3, and onward.</li>
+            <li><b>Web browser events in the Timeline:</b> history and download start/completion times, linked to artifact details.</li>
+            <li><b>Independent Timeline date/time filters</b> without changing the case-wide range.</li>
+            <li><b>Compact global date/time controls</b> with 24-hour time, optional seconds, and display timezone support.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="12">
+        <summary><span class="meta"><span class="rv">1.1.1-beta</span><time class="release-date" datetime="2026-10-10">Oct 10, 2026</time></span><span class="rn">Phones and fixes</span></summary>
+        <ul>
+            <li><b>Phone files are indexed</b> like any other evidence: File System, Media Analysis, hashes, keyword search, EXIF and GPS.</li>
+            <li><b>Android call log, SMS and contacts</b> on the Messaging page; installed apps and accounts on the Mobile page.</li>
+            <li><b>Threat hunt runs in the background</b> and shows in Jobs while you keep working.</li>
+            <li><b>Sortable timeline columns</b>: under 0.2 s on 1.1 million entries.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="13">
+        <summary><span class="meta"><span class="rv">1.1.0-beta</span><time class="release-date" datetime="2026-10-09">Oct 9, 2026</time></span><span class="rn">Acquisition</span></summary>
+        <ul>
+            <li><b>Acquire a drive or USB drive</b> to a verified E01 or raw image.</li>
+            <li><b>Encrypted iPhone and iPad backups</b> over USB, without iTunes.</li>
+            <li><b>Android logical collections</b> over adb.</li>
+            <li><b>Velociraptor offline collectors</b> and import of remote collections.</li>
+          </ul>
+      </details>
+      <details class="rel-fold" data-n="14">
+        <summary><span class="meta"><span class="rv">1.0.0-beta</span><time class="release-date" datetime="2026-10-08">Oct 8, 2026</time></span><span class="rn">First release</span></summary>
+        <ul>
+            <li><b>Windows desktop app</b> with a per-user installer and everything bundled.</li>
+            <li><b>In-app Help</b> with 50 sections and a 20-page user guide.</li>
+            <li><b>Threat hunt overhaul</b>, Sigma importer and ATT&amp;CK coverage.</li>
+          </ul>
+      </details>
+      <button type="button" class="log-more" hidden>Show all releases</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="on-dark" src="assets/vestigex-logo-dark.png" alt="VESTIGEX" width="117" height="26">
+        <img class="on-light" src="assets/vestigex-logo-light.png" alt="VESTIGEX" width="117" height="26">
+        <div class="by"><span>Every trace, examined.</span><span>Developed by <a href="https://www.linkedin.com/in/rodelplasabas" target="_blank" rel="noopener">Rodel Plasabas</a></span><span class="mono" style="font-size:.82rem">Version 2.2.0</span></div>
+      </div>
+      <div class="ack">
+        <h3>Licensing and contact</h3>
+        <p>VESTIGEX Community is free. VESTIGEX Pro is free for law enforcement, government CERTs and academic institutions, and licensed for commercial use. To ask about a Pro licence, email <a href="mailto:rfplasabas@vestigex-forensics.com">rfplasabas@vestigex-forensics.com</a>. Licensed clients sign in at the <a href="https://license.vestigex-forensics.com/portal">client portal</a>. Open-source notices are listed in the app under About.</p>
+        <p>VESTIGEX supports investigations; it does not replace the examiner's judgment. Confirm significant findings before relying on them.</p>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> VESTIGEX. All rights reserved.</span><span><a href="privacy.html">Privacy notice</a> · <a href="releases.html">Release history</a> · vestige + examination</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/site-forms.js" defer></script>
+</body>
+</html>
