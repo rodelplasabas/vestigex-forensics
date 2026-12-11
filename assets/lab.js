@@ -47,15 +47,26 @@ if (['vestigex-forensics.com', 'www.vestigex-forensics.com'].includes(location.h
   });
 }
 
-const appearance = document.getElementById('appearance');
-try { appearance.value = localStorage.getItem('vx-theme') || 'system'; } catch {}
-function setAppearance() {
-  const value = appearance.value;
-  document.documentElement.dataset.theme = value;
-  try { localStorage.setItem('vx-theme', value); } catch {}
+const appearance = document.getElementById("appearance");
+// Glass black is the default. A choice is stored only when the visitor makes one;
+// an explicit Light or Dark from the old vx-theme key is carried over.
+function storedAppearance() {
+  try {
+    let value = localStorage.getItem("vx-appearance");
+    if (!value) { const old = localStorage.getItem("vx-theme"); if (old === "light" || old === "dark") value = old; }
+    return ["glass", "dark", "light", "system"].includes(value) ? value : "glass";
+  } catch { return "glass"; }
 }
-appearance.addEventListener('change', setAppearance);
-setAppearance();
+function showAppearance(value) {
+  if (value === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = value;
+}
+appearance.value = storedAppearance();
+showAppearance(appearance.value);
+appearance.addEventListener("change", () => {
+  showAppearance(appearance.value);
+  try { localStorage.setItem("vx-appearance", appearance.value); localStorage.removeItem("vx-theme"); } catch {}
+});
 const movedSections = {download:'download.html', hunt:'tour.html', acquire:'resources.html#formats', ai:'trust.html#network', free:'editions.html', who:'editions.html', workflow:'tour.html', capabilities:'tour.html', changelog:'releases.html'};
 if (document.querySelector('.mast-hero')) {
   const followOldLink = () => {
