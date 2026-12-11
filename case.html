@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case examination | VESTIGEX</title>
+<meta name="description" content="VESTIGEX brings disk images, memory captures, phone extractions and triage collections into a shared timeline on your Windows or Linux workstation. VESTIGEX Community is free.">
+<meta name="keywords" content="digital forensics, DFIR, incident response, forensic software, Windows forensics, memory forensics, mobile forensics, E01, KAPE, Sigma, MITRE ATT&amp;CK, threat hunting, timeline">
+<meta name="author" content="Rodel Plasabas">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vestigex-forensics.com/case.html">
+<meta name="theme-color" content="#111317">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VESTIGEX">
+<meta property="og:url" content="https://vestigex-forensics.com/">
+<meta property="og:title" content="VESTIGEX – Examine disk, memory and mobile evidence in one case">
+<meta property="og:description" content="VESTIGEX brings disk images, memory captures, phone extractions and triage collections into a shared timeline on your Windows or Linux workstation.">
+<meta property="og:image" content="https://vestigex-forensics.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VESTIGEX logo with the line Every trace, examined.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VESTIGEX – Examine disk, memory and mobile evidence in one case">
+<meta name="twitter:description" content="VESTIGEX brings disk images, memory captures, phone extractions and triage collections into a shared timeline on your Windows or Linux workstation.">
+<meta name="twitter:image" content="https://vestigex-forensics.com/assets/og-image.png">
+<link rel="icon" type="image/png" href="assets/vestigex-mark-dark.png">
+<link rel="apple-touch-icon" href="assets/vestigex-mark-dark.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "VESTIGEX",
+  "alternateName": ["VESTIGEX Forensics", "vestigex-forensics.com"],
+  "url": "https://vestigex-forensics.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VESTIGEX",
+  "description": "VESTIGEX brings disk images, memory captures, phone extractions and triage collections into a shared timeline on your Windows or Linux workstation.",
+  "applicationCategory": "SecurityApplication",
+  "applicationSubCategory": "Digital forensics and incident response",
+  "operatingSystem": "Windows 10, Windows 11, Linux",
+  "softwareVersion": "2.2.0",
+  "url": "https://vestigex-forensics.com/",
+  "image": "https://vestigex-forensics.com/assets/og-image.png",
+  "screenshot": "https://vestigex-forensics.com/assets/screens/timeline-demo.png",
+  "downloadUrl": "https://vestigex-forensics.com/#download",
+  "author": {
+    "@type": "Person",
+    "name": "Rodel Plasabas",
+    "sameAs": "https://www.linkedin.com/in/rodelplasabas"
+  },
+  "featureList": [
+    "Disk image analysis (E01, raw, VHD/VHDX, VMDK, QCOW2)",
+    "Memory analysis with its own engine and Volatility 3",
+    "iPhone and Android extraction analysis",
+    "One timeline across sources",
+    "Threat hunting with Sigma and MITRE ATT&CK",
+    "Drive, iPhone and Android acquisition",
+    "AI assistant with local or online models",
+    "Chain of custody and reports"
+  ]
+}
+</script>
+<script>try{var t=localStorage.getItem("vx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/site-forms.css"><link rel="stylesheet" href="assets/lab.css">
+</head><body class="lab"><a class="skipper" href="#main">Skip to content</a>
+<header class="mast" id="top"><div class="bounds mast-inner">
+<a class="mast-logo" href="index.html" aria-label="VESTIGEX homepage"><img src="assets/vestigex-logo-dark.png" alt="VESTIGEX" width="154" height="34"></a>
+<button type="button" class="mobile-nav" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="mast-links" id="primary-nav" aria-label="Main navigation"><a href="index.html#workstation">Workstation</a><a href="index.html#evidence">Evidence</a><a href="case.html">Case study</a><a href="editions.html">Editions</a><a href="resources.html">Resources</a></nav>
+<a class="account" href="https://license.vestigex-forensics.com/portal">Client portal</a><a class="action small-action" href="download.html">Download</a></div></header><main id="main" class="bounds doc-grid"><nav class="doc-index" aria-label="Reference pages"><p class="label">Field reference</p><a href="tour.html">Workstation tour</a><a href="case.html" aria-current="page">Case examination</a><a href="resources.html">Evidence reference</a><a href="trust.html">Trust & data handling</a><a href="editions.html">Compare editions</a><a href="download.html">Downloads</a><a href="releases.html">Release history</a><a href="privacy.html">Privacy</a></nav><div class="doc-body"><section class="sec" id="sample-case" aria-labelledby="case-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1 id="case-h">Examining WKSTN-07</h1>
+      <p class="lede">Here is how I would work one finding in VESTIGEX. Three records on one host, read in order, each checked for what it shows and what it doesn't, then bookmarked with a note that goes into the report.</p>
+    </div>
+
+    <dl class="casebar">
+      <div><dt>Host</dt><dd>WKSTN-07</dd></div>
+      <div><dt>Times shown in</dt><dd>UTC+08:00 (case display zone)</dd></div>
+      <div><dt>Account</dt><dd>svc_backup</dd></div>
+      <div class="demo">Demonstration data, not a real case</div>
+    </dl>
+
+    <ol class="steps">
+      <li class="step">
+        <div>
+          <h3>A remote logon</h3>
+          <div class="rec-scroll">
+            <table class="rec">
+              <thead><tr><th scope="col">Time</th><th scope="col">Zone</th><th scope="col">Host</th><th scope="col">Source</th><th scope="col">Event</th><th scope="col">Summary</th></tr></thead>
+              <tbody><tr><td data-k="Time">02:17:44</td><td data-k="Zone">UTC+08:00</td><td data-k="Host">WKSTN-07</td><td data-k="Source">Security.evtx</td><td data-k="Event">4624</td><td data-k="Summary" class="sum">Logon type 10 from <span class="mono">10.0.4.22</span> (svc_backup)</td></tr></tbody>
+            </table>
+          </div>
+          <div class="reads">
+            <div class="sup"><h4>What it supports</h4><p>Windows on WKSTN-07 recorded a successful type 10 (RemoteInteractive, usually Remote Desktop) logon for svc_backup, with 10.0.4.22 as the source address.</p></div>
+            <div class="cor"><h4>What still needs corroboration</h4><p>It shows the account was used, not who used it, and a backup service account logging on interactively is worth a question on its own. Check the Remote Desktop session records on WKSTN-07 and what 10.0.4.22 was doing at the same time.</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div>
+          <h3>A service installed 25 seconds later</h3>
+          <div class="rec-scroll">
+            <table class="rec">
+              <thead><tr><th scope="col">Time</th><th scope="col">Zone</th><th scope="col">Host</th><th scope="col">Source</th><th scope="col">Event</th><th scope="col">Summary</th></tr></thead>
+              <tbody><tr><td data-k="Time">02:18:09</td><td data-k="Zone">UTC+08:00</td><td data-k="Host">WKSTN-07</td><td data-k="Source">System.evtx</td><td data-k="Event">7045</td><td data-k="Summary" class="sum">Service installed: <span class="mono">PSEXESVC</span></td></tr></tbody>
+            </table>
+          </div>
+          <div class="reads">
+            <div class="sup"><h4>What it supports</h4><p>A service named PSEXESVC was installed on WKSTN-07. That is the name Sysinternals PsExec gives the service it creates on the computer it runs commands on. The threat hunt flags this row; I treat the flag as a lead, not a conclusion.</p></div>
+            <div class="cor"><h4>What still needs corroboration</h4><p>The service name can be changed, so the name alone doesn't prove PsExec: read the service file path in the event and hash that file. PsExec run from another computer usually leaves a network (type 3) logon on the target; if there is none near 02:18, it may have been started on WKSTN-07 itself, inside the remote session.</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div>
+          <h3>A second artifact for the same activity</h3>
+          <div class="rec-scroll">
+            <table class="rec">
+              <thead><tr><th scope="col">Time</th><th scope="col">Zone</th><th scope="col">Host</th><th scope="col">Source</th><th scope="col">Artifact</th><th scope="col">Summary</th></tr></thead>
+              <tbody><tr><td data-k="Time">02:18:11</td><td data-k="Zone">UTC+08:00</td><td data-k="Host">WKSTN-07</td><td data-k="Source">C:\Windows\Prefetch</td><td data-k="Artifact">Prefetch</td><td data-k="Summary" class="sum"><span class="mono">PSEXESVC.EXE</span>, run count 1</td></tr></tbody>
+            </table>
+          </div>
+          <div class="reads">
+            <div class="sup"><h4>What it supports</h4><p>An executable named PSEXESVC.EXE ran on WKSTN-07, once as far as Prefetch knows, two seconds after the service was installed. It comes from a different part of the system than the event logs, so it is an independent second record of the same activity.</p></div>
+            <div class="cor"><h4>What still needs corroboration</h4><p>Prefetch shows that a program ran and when, not which account ran it or which computer asked for it. The account and the source of the PsExec connection are still open.</p></div>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="observe" style="margin-top:56px">
+      <p><b>An observation, not a finding: rclone.exe at 02:21:02.</b> The BAM entry in the SYSTEM hive shows that rclone.exe last ran on WKSTN-07 at 02:21:02. rclone can copy files to cloud storage, but this record doesn't show that anything was copied or left the network. A transfer would need corroborating evidence, such as an rclone configuration file, firewall or proxy logs, or SRUM network usage for the process.</p>
+    </div>
+
+    <ol class="steps" start="4" style="counter-reset: s 3">
+      <li class="step">
+        <div>
+          <h3>Bookmark the records and write the note</h3>
+          <p class="muted" style="max-width:72ch">I bookmark the three rows and add a note with tags. In the case report, VESTIGEX lists bookmarks with their notes under <i>Key evidence</i>, after the examiner's own summary, and marks the automated detections as leads.</p>
+          <div class="notecard" style="margin-top:18px">
+            <p class="lbl">Example note on the bookmarks</p>
+            <p><span class="mono">02:17:44–02:18:11 (UTC+08:00), WKSTN-07.</span> Remote Desktop logon as svc_backup from <span class="mono">10.0.4.22</span>, followed by installation and execution of PSEXESVC.</p>
+            <p>Not yet established: who used svc_backup, and where the PsExec connection came from. rclone.exe ran at <span class="mono">02:21:02</span>; no transfer has been established.</p>
+            <div class="tags" aria-label="Tags"><span>lateral-movement</span><span>to-corroborate</span></div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section></div></main><footer class="end"><div class="bounds end-inner"><div><img src="assets/vestigex-logo-dark.png" class="end-logo" alt="VESTIGEX" width="154" height="34"><p>Developed by <a href="https://www.linkedin.com/in/rodelplasabas">Rodel Plasabas</a></p></div><nav aria-label="Additional resources"><a href="trust.html">Data handling</a><a href="releases.html">Releases</a><a href="assets/VESTIGEX-User-Guide.pdf">User guide</a><a href="https://discord.gg/9P9mwbh7GY">Discord</a><a href="privacy.html">Privacy</a><label for="appearance">Theme</label><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav></div></footer><script src="assets/site.js" defer></script><script src="assets/lab.js" defer></script></body></html>

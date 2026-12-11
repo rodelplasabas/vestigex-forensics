@@ -1,9 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacy notice – VESTIGEX</title>
+<title>Privacy notice | VESTIGEX</title>
 <meta name="description" content="What VESTIGEX collects when you visit vestigex-forensics.com, download the software or let it check for updates, why, how long it is kept and how to exercise your rights.">
 <link rel="canonical" href="https://vestigex-forensics.com/privacy.html">
 <meta name="theme-color" content="#111317">
@@ -11,79 +10,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
-<style>
-:root {
-  --bg: #111317; --surface: #171A1F; --line: #2A3039; --fg: #E4E7EB; --muted: #8E98A5;
-  --accent: #4A90C2; --accent-hi: #6FAAD6; --accent-ink: #0B1A26; --steel: #5C6670; --sev-high: #E07A4F;
-  --display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F1F3F5; --surface: #FFFFFF; --line: #D3DAE1; --fg: #13171C; --muted: #59636F;
-    --accent: #2F6F9F; --accent-hi: #24597F; --accent-ink: #FFFFFF; --steel: #8A949E; --sev-high: #C2541F;
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F1F3F5; --surface: #FFFFFF; --line: #D3DAE1; --fg: #13171C; --muted: #59636F;
-  --accent: #2F6F9F; --accent-hi: #24597F; --accent-ink: #FFFFFF; --steel: #8A949E; --sev-high: #C2541F;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
-a { color: var(--accent-hi); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; }
-.top { border-bottom: 1px solid var(--line); background: var(--surface); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; max-width: 1180px; }
-.top img { height: 28px; width: auto; }
-.on-light { display: none; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .on-light { display: block; } :root:not([data-theme="dark"]) .on-dark { display: none; } }
-.back { color: var(--muted); text-decoration: none; font-size: .92rem; }
-.back:hover { color: var(--fg); }
-main { padding-block: 56px 80px; }
-.eyebrow { font: 500 .74rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-hi); }
-h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.15; margin: 0; }
-h1 { font-size: clamp(2rem, 4vw, 2.7rem); margin: 14px 0 10px; }
-h2 { font-size: 1.3rem; margin: 44px 0 12px; padding-top: 22px; border-top: 1px solid var(--line); }
-p, li { color: var(--muted); }
-p { margin: 0 0 12px; }
-b, strong { color: var(--fg); font-weight: 500; }
-ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
-.meta { font: 400 .82rem var(--mono); color: var(--steel); }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin: 6px 0 14px; }
-table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 560px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-th { color: var(--fg); font-weight: 500; }
-td { color: var(--muted); }
-tr:last-child td { border-bottom: 0; }
-code { font: 400 .86em var(--mono); color: var(--fg); }
-.btn { display: inline-flex; align-items: center; gap: 10px; font: 500 .95rem/1 var(--body); padding: 12px 18px; border-radius: 6px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: var(--accent-hi); }
-.btn-ghost { border-color: var(--line); color: var(--fg); background: transparent; }
-.btn-ghost:hover { border-color: var(--steel); }
-.btn-sm { padding: 9px 14px; font-size: .88rem; }
-footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font: 400 .78rem var(--mono); color: var(--steel); }
-</style>
-<link rel="stylesheet" href="assets/site-forms.css">
-</head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a href="./" aria-label="VESTIGEX home">
-      <img class="on-dark" src="assets/vestigex-logo-dark.png" alt="VESTIGEX" width="126" height="28">
-      <img class="on-light" src="assets/vestigex-logo-light.png" alt="VESTIGEX" width="126" height="28">
-    </a>
-    <a class="back" href="./#download">Back to downloads</a>
-  </div>
-</header>
 
-<main class="wrap">
+
+
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/site-forms.css"><link rel="stylesheet" href="assets/lab.css">
+</head><body class="lab"><a class="skipper" href="#main">Skip to content</a>
+<header class="mast" id="top"><div class="bounds mast-inner">
+<a class="mast-logo" href="index.html" aria-label="VESTIGEX homepage"><img src="assets/vestigex-logo-dark.png" alt="VESTIGEX" width="154" height="34"></a>
+<button type="button" class="mobile-nav" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="mast-links" id="primary-nav" aria-label="Main navigation"><a href="index.html#workstation">Workstation</a><a href="index.html#evidence">Evidence</a><a href="case.html">Case study</a><a href="editions.html">Editions</a><a href="resources.html">Resources</a></nav>
+<a class="account" href="https://license.vestigex-forensics.com/portal">Client portal</a><a class="action small-action" href="download.html">Download</a></div></header><main id="main" class="bounds doc-grid"><nav class="doc-index" aria-label="Reference pages"><p class="label">Field reference</p><a href="tour.html">Workstation tour</a><a href="case.html">Case examination</a><a href="resources.html">Evidence reference</a><a href="trust.html">Trust & data handling</a><a href="editions.html">Compare editions</a><a href="download.html">Downloads</a><a href="releases.html">Release history</a><a href="privacy.html" aria-current="page">Privacy</a></nav><div class="doc-body">
   <div class="eyebrow">Privacy</div>
   <h1>Privacy notice</h1>
   <p class="meta">Last updated 2 December 2026</p>
@@ -123,12 +58,4 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font: 400 
 
   <h2>Changes</h2>
   <p>If this notice changes, the date at the top changes too, and the notice bar on the site appears again. If we ever want to use form details for a new purpose, we will ask you first.</p>
-</main>
-
-<footer>
-  <div class="wrap">© <span id="yr">2026</span> VESTIGEX · <a href="./">vestigex-forensics.com</a></div>
-</footer>
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
-<script src="assets/site-forms.js" defer></script>
-</body>
-</html>
+</div></main><footer class="end"><div class="bounds end-inner"><div><img src="assets/vestigex-logo-dark.png" class="end-logo" alt="VESTIGEX" width="154" height="34"><p>Developed by <a href="https://www.linkedin.com/in/rodelplasabas">Rodel Plasabas</a></p></div><nav aria-label="Additional resources"><a href="trust.html">Data handling</a><a href="releases.html">Releases</a><a href="assets/VESTIGEX-User-Guide.pdf">User guide</a><a href="https://discord.gg/9P9mwbh7GY">Discord</a><a href="privacy.html">Privacy</a><label for="appearance">Theme</label><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav></div></footer><script src="assets/site.js" defer></script><script src="assets/lab.js" defer></script></body></html>
