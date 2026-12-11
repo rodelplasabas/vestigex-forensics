@@ -3,10 +3,10 @@
    IBM Plex Mono for timestamps, event IDs, filenames and hashes.
    Sections are separated by simple rules; technical comparisons are tables. */
 :root {
-  --bg: #111317;          /* graphite ground, a shade under the app's #171A1F */
-  --surface: #171A1F;     /* the app's own Graphite surface */
-  --raised: #1E232A;
-  --line: #2A3039;
+  --bg: #121212;          /* neutral black ground */
+  --surface: #181818;     
+  --raised: #202020;
+  --line: #2e2e2e;
   --fg: #E4E7EB;          /* the logo's pale lettering */
   --muted: #9AA3AF;
   --accent: #4A90C2;      /* the logo's steel blue, also the app's Graphite accent */
@@ -116,7 +116,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .3s ease, colo
 
 /* the screenshot */
 .shot { margin: 32px 0 0; }
-.shot-frame { border: 1px solid var(--line); border-radius: 8px; background: #171A1F; overflow: hidden; box-shadow: 0 24px 50px -32px rgba(0,0,0,.55); }
+.shot-frame { border: 1px solid var(--line); border-radius: 8px; background: #181818; overflow: hidden; box-shadow: 0 24px 50px -32px rgba(0,0,0,.55); }
 .shot-open { display: block; cursor: zoom-in; }
 .shot-open img { width: 100%; height: auto; }
 .shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 12px; font-size: .88rem; color: var(--muted); }
@@ -306,7 +306,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background
 .stop-text h2::before { counter-increment: t; content: counter(t) ". "; color: var(--accent-hi); font-family: var(--mono); font-weight: 500; }
 .stop-text p { color: var(--muted); }
 .stop-shot { margin: 0; }
-.stop-shot a:first-child { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #171A1F; cursor: zoom-in; }
+.stop-shot a:first-child { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #181818; cursor: zoom-in; }
 .stop-shot img { width: 100%; height: auto; }
 .stop-shot figcaption { margin-top: 8px; font-size: .86rem; }
 #bookmark-dialog .stop-shot a:first-child { max-width: 530px; }
