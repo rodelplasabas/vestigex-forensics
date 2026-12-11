@@ -123,8 +123,8 @@ body.lab{margin:0;background:var(--chalk);color:var(--ink);font:400 16px/1.55 va
    Text tokens match Dark; panel tokens are translucent, so anything that used
    --sheet as a text colour on a light chip gets solid black text below. */
 :root[data-theme=glass]{color-scheme:dark;background:#000}
-:root[data-theme=glass] .lab{--chalk:#000;--sheet:rgba(255,255,255,.055);--ink:#f4f4f4;--rule:rgba(255,255,255,.15);--sub:#c6c6c6;--raised:rgba(255,255,255,.1);--accent:#d9ad4a;--accent-hi:#efcc7d;--accent-ink:#171a18;--steel:#acacac;--sev-high:#e8875c;--sev-med:#dcb850;--ok:#5cbf95;--glass-solid:rgba(16,16,16,.82);--glass-blur:blur(18px) saturate(140%)}
-:root[data-theme=glass] body.lab{background:radial-gradient(1100px 680px at 88% -8%,rgba(234,189,85,.17),transparent 62%),radial-gradient(900px 620px at -12% 38%,rgba(150,150,165,.13),transparent 60%),radial-gradient(1000px 700px at 55% 112%,rgba(234,189,85,.09),transparent 62%),#000;background-attachment:fixed}
+:root[data-theme=glass] .lab{--chalk:#000;--sheet:rgba(228,231,235,.055);--ink:#e4e7eb;--rule:rgba(228,231,235,.15);--sub:#b9c0c7;--raised:rgba(228,231,235,.1);--accent:#4a90c2;--accent-hi:#7fb4dc;--accent-ink:#0b1a26;--steel:#a3abb4;--signal:#5a9fd0;--sev-high:#e8875c;--sev-med:#8ec0e3;--ok:#5cbf95;--glass-solid:rgba(14,16,19,.84);--glass-blur:blur(18px) saturate(140%)}
+:root[data-theme=glass] body.lab{background:radial-gradient(1100px 680px at 88% -8%,rgba(74,144,194,.2),transparent 62%),radial-gradient(900px 620px at -12% 38%,rgba(88,96,104,.2),transparent 60%),radial-gradient(1000px 700px at 55% 112%,rgba(74,144,194,.1),transparent 62%),#000;background-attachment:fixed}
 :root[data-theme=glass] .lab .mast{background:rgba(0,0,0,.55);border-bottom-color:rgba(255,255,255,.12);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 :root[data-theme=glass] .mast-hero,:root[data-theme=glass] .specimen{background:transparent}
 :root[data-theme=glass] .specimen::after{background:linear-gradient(90deg,#000,transparent 22%),linear-gradient(0deg,rgba(0,0,0,.85),transparent 18%)}
@@ -141,3 +141,9 @@ body.lab{margin:0;background:var(--chalk);color:var(--ink);font:400 16px/1.55 va
 :root[data-theme=glass] .vx-dlg,:root[data-theme=glass] .vx-notice,:root[data-theme=glass] .lightbox,:root[data-theme=glass] .lightbox .lb-bar,:root[data-theme=glass] .mast-links.visible{background:var(--glass-solid);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 :root[data-theme=glass] .vx-field input{background:rgba(0,0,0,.5)}
 :root[data-theme=glass] .vx-dlg::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* Glass uses the logo palette: steel blue #4a90c2, slate #586068 and the pale lettering #e4e7eb, in place of gold. */
+:root[data-theme=glass] .lab .action{color:#0b1a26}
+:root[data-theme=glass] .lab .action:hover{background:#7fb4dc}
+:root[data-theme=glass] .label::before{background:#4a90c2}
+:root[data-theme=glass] .release-line a,:root[data-theme=glass] .case-grid .label,:root[data-theme=glass] .record-list time{color:#8ec0e3}
+:root[data-theme=glass] .lab .mobile-nav{border-color:#586068}
