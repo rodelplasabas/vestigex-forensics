@@ -24,11 +24,17 @@
   <div class="wrap">
     <div class="sec-head">
       <h1 id="rh" class="page-h">Release history</h1>
-      <p class="lede">Every VESTIGEX release, newest first. The current version is 2.3.0; <a href="download.html">download it here</a>.</p>
+      <p class="lede">Every VESTIGEX release, newest first. The current version is 2.3.1; <a href="download.html">download it here</a>.</p>
     </div>
     <div class="log">
-      <div class="rel" id="v2.3.0">
-        <div><div class="rv"><a class="rv-link" href="#v2.3.0">2.3.0</a></div><time class="release-date" datetime="2026-12-11">December 11, 2026</time><div class="rn">A dashboard for every kind of case; search by meaning</div></div>
+      <div class="rel" id="v2.3.1">
+        <div><div class="rv"><a class="rv-link" href="#v2.3.1">2.3.1</a></div><time class="release-date" datetime="2026-12-12">December 12, 2026</time><div class="rn">Time zone dialog layout fix</div></div>
+        <ul>
+          <li><b>Fixed:</b> the time zone dialog on Timeline, Data Sources and DVR stacks its introduction, suggested zone, fields and buttons again instead of squeezing them side by side.</li>
+        </ul>
+      </div>
+      <details class="rel-fold" id="v2.3.0" data-n="0">
+        <summary><span class="meta"><span class="rv">2.3.0</span><time class="release-date" datetime="2026-12-11">Dec 11, 2026</time></span><span class="rn">A dashboard for every kind of case; search by meaning</span></summary>
         <ul>
           <li><b>A Dashboard for computer, phone and mixed cases:</b> tiles for data sources, devices and users, artifacts, events, communications, media, files, deleted files and bookmarks, each opening its page. Below them a case overview per data source, an activity chart by weekday and hour, the key people and accounts, quick leads (web searches, recent files, USB devices, apps, locations) and one Threat hunting card. It answers in under a second on a phone case of 1.4 million dated records.</li>
           <li><b>Search by meaning (Pro):</b> find chats, emails, documents, text in pictures, picture descriptions and speech transcripts by what they say, in other words or another language. The index is built on the workstation by a local model, and every result keeps its citation.</li>
@@ -39,8 +45,9 @@
           <li><b>Glass Black theme,</b> and the Green and Blue themes redone, in Settings → Appearance.</li>
           <li><b>Fixed:</b> the software write blocker no longer stops at "PARTLY ON" or waits for ever after the administrator prompt; Keyword Search shows every file found, not only the first 1,000, and keyword lists keep every hit; FAT and exFAT volume information works again.</li>
         </ul>
-      </div>
-      <details class="rel-fold" id="v2.2.0" data-n="0">
+        <p class="rel-link"><a href="#v2.3.0">Link to this release</a></p>
+      </details>
+      <details class="rel-fold" id="v2.2.0" data-n="1">
         <summary><span class="meta"><span class="rv">2.2.0</span><time class="release-date" datetime="2026-12-09">Dec 9, 2026</time></span><span class="rn">Threat hunting free in Community; remote access in Lateral Movement</span></summary>
         <ul>
           <li><b>Threat hunting is now in VESTIGEX Community:</b> IOC sweeps, Lateral Movement, the Process Inspector, the memory rootkit views and the detection rules on memory records are in both editions. Cloud and firewall log analysis stay in Pro.</li>
@@ -52,7 +59,7 @@
         </ul>
         <p class="rel-link"><a href="#v2.2.0">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v2.1.0" data-n="1">
+      <details class="rel-fold" id="v2.1.0" data-n="2">
         <summary><span class="meta"><span class="rv">2.1.0</span><time class="release-date" datetime="2026-12-07">Dec 7, 2026</time></span><span class="rn">Software write blocker, Sophos firewall logs, find objects in video</span></summary>
         <ul>
           <li><b>Software write blocker:</b> for examiners without a hardware write blocker, VESTIGEX switches the computer's own write protection on before an evidence drive is connected, can make a drive read-only, and checks it. It is the operating system's protection, not a validated hardware blocker, and the window says so.</li>
@@ -64,7 +71,7 @@
         </ul>
         <p class="rel-link"><a href="#v2.1.0">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v2.0.0" data-n="2">
+      <details class="rel-fold" id="v2.0.0" data-n="3">
         <summary><span class="meta"><span class="rv">2.0.0</span><time class="release-date" datetime="2026-12-02">Dec 2, 2026</time></span><span class="rn">Two editions; fingerprints, provider returns, vehicles and more computer artifacts</span></summary>
         <ul>
           <li><b>VESTIGEX Community and VESTIGEX Pro:</b> Community is free and covers disk images, file systems, carving, keyword search, computer artifacts, e-mail, phone extractions, memory analysis, the timeline and the HTML, PDF and Excel reports. Pro adds acquisition, threat hunting, media forensics, every AI feature and remote collection, with a licence checked offline. Pro features show in Community with a lock.</li>
@@ -77,7 +84,7 @@
         </ul>
         <p class="rel-link"><a href="#v2.0.0">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.7.0-beta" data-n="3">
+      <details class="rel-fold" id="v1.7.0-beta" data-n="4">
         <summary><span class="meta"><span class="rv">1.7.0-beta</span><time class="release-date" datetime="2026-11-20">Nov 20, 2026</time></span><span class="rn">USB connections on the timeline, online AI services</span></summary>
         <ul>
           <li><b>USB connections on the timeline:</b> a USB storage device now has a row for each time Windows recorded: first installed, first connected, last connected and last removed. Times that match share one row, and every row opens the device's record with its serial number, volume names, drive letters and users. Rebuild timeline adds the rows to cases processed by earlier versions, with no reprocessing.</li>
@@ -87,7 +94,7 @@
         </ul>
         <p class="rel-link"><a href="#v1.7.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.6.0-beta" data-n="4">
+      <details class="rel-fold" id="v1.6.0-beta" data-n="5">
         <summary><span class="meta"><span class="rv">1.6.0-beta</span><time class="release-date" datetime="2026-11-19">Nov 19, 2026</time></span><span class="rn">Asks before it updates, shows what is new</span></summary>
         <ul>
           <li><b>A question at start:</b> when a newer version exists, VESTIGEX names it, shows what is new in it and asks whether to update. One click on Update now downloads the files that changed, installs them and reopens VESTIGEX.</li>
@@ -97,7 +104,7 @@
         </ul>
         <p class="rel-link"><a href="#v1.6.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.5.0-beta" data-n="5">
+      <details class="rel-fold" id="v1.5.0-beta" data-n="6">
         <summary><span class="meta"><span class="rv">1.5.0-beta</span><time class="release-date" datetime="2026-11-17">Nov 17, 2026</time></span><span class="rn">Built-in updater</span></summary>
         <ul>
           <li><b>VESTIGEX updates itself:</b> it checks for a new version when it starts, downloads only the files that changed while you keep working, then restarts into the new version. Every file is checked against a signed list, and a failed update puts the earlier version back. The check can be turned off for workstations without internet.</li>
@@ -106,7 +113,7 @@
         </ul>
         <p class="rel-link"><a href="#v1.5.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.4.0-beta" data-n="6">
+      <details class="rel-fold" id="v1.4.0-beta" data-n="7">
         <summary><span class="meta"><span class="rv">1.4.0-beta</span><time class="release-date" datetime="2026-11-17">Nov 17, 2026</time></span><span class="rn">Linux release and lateral movement export</span></summary>
         <ul>
           <li><b>VESTIGEX for Linux:</b> a 64-bit Linux build, installed per user with no root needed, in offline and online packages.</li>
@@ -115,7 +122,7 @@
         </ul>
         <p class="rel-link"><a href="#v1.4.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.3.0-beta" data-n="7">
+      <details class="rel-fold" id="v1.3.0-beta" data-n="8">
         <summary><span class="meta"><span class="rv">1.3.0-beta</span><time class="release-date" datetime="2026-10-31">Oct 31, 2026</time></span><span class="rn">Messaging apps, RSMF export and memory rootkit checks</span></summary>
         <ul>
           <li><b>Instagram and WhatsApp exports:</b> Instagram "Download Your Information" (JSON or HTML) and WhatsApp chat exports, with Direct messages and chats on the Messaging page and media indexed. Facebook and Instagram HTML exports are read too.</li>
@@ -128,7 +135,7 @@
         </ul>
         <p class="rel-link"><a href="#v1.3.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.2.0-beta" data-n="8">
+      <details class="rel-fold" id="v1.2.0-beta" data-n="9">
         <summary><span class="meta"><span class="rv">1.2.0-beta</span><time class="release-date" datetime="2026-10-22">Oct 22, 2026</time></span><span class="rn">Deeper memory analysis and evidence integrity</span></summary>
         <ul>
             <li><b>More from Windows memory:</b> files still in memory (extract them with hashes), handles and mutexes, hidden and tampered processes (hollowing, ghosting, masquerading), typed console commands, and UserAssist, Amcache, ShimCache and scheduled tasks read straight from RAM.</li>
@@ -141,7 +148,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.2.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.1.5-beta" data-n="9">
+      <details class="rel-fold" id="v1.1.5-beta" data-n="10">
         <summary><span class="meta"><span class="rv">1.1.5-beta</span><time class="release-date" datetime="2026-10-19">Oct 19, 2026</time></span><span class="rn">Faster chats and chat export</span></summary>
         <ul>
             <li><b>Large chats open in about a second:</b> phones with 100,000+ messages no longer take minutes to show the conversation list. Chats load as you scroll, and Load all shows the whole conversation at once.</li>
@@ -151,7 +158,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.1.5-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.1.4-beta" data-n="10">
+      <details class="rel-fold" id="v1.1.4-beta" data-n="11">
         <summary><span class="meta"><span class="rv">1.1.4-beta</span><time class="release-date" datetime="2026-10-16">Oct 16, 2026</time></span><span class="rn">Correct timeline times, relocate evidence</span></summary>
         <ul>
             <li><b>Timeline times fixed:</b> times recorded with a UTC offset (for example +08:00 web server logs) are now converted to UTC instead of shifting by the offset. A clear warning asks you to rebuild timelines made by earlier versions.</li>
@@ -161,7 +168,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.1.4-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.1.3-beta" data-n="11">
+      <details class="rel-fold" id="v1.1.3-beta" data-n="12">
         <summary><span class="meta"><span class="rv">1.1.3-beta</span><time class="release-date" datetime="2026-10-15">Oct 15, 2026</time></span><span class="rn">Network and cloud evidence, new installers</span></summary>
         <ul>
             <li><b>PCAP, PCAPNG and Windows ETL captures:</b> conversations, DNS, HTTP, IPv6 and tunnelled traffic, TLS certificates with JA3/JA4, OS fingerprints, host and account names, rebuilt files, email, chat and VoIP calls you can play back, on a new Network page and in the Timeline.</li>
@@ -172,7 +179,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.1.3-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.1.2-beta" data-n="12">
+      <details class="rel-fold" id="v1.1.2-beta" data-n="13">
         <summary><span class="meta"><span class="rv">1.1.2-beta</span><time class="release-date" datetime="2026-10-11">Oct 11, 2026</time></span><span class="rn">Web server log parsing and timeline fixes</span></summary>
         <ul>
             <li><b>Rotated web logs supported:</b> .log.1, .log.2, .log.3, and onward.</li>
@@ -182,7 +189,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.1.2-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.1.1-beta" data-n="13">
+      <details class="rel-fold" id="v1.1.1-beta" data-n="14">
         <summary><span class="meta"><span class="rv">1.1.1-beta</span><time class="release-date" datetime="2026-10-10">Oct 10, 2026</time></span><span class="rn">Phones and fixes</span></summary>
         <ul>
             <li><b>Phone files are indexed</b> like any other evidence: File System, Media Analysis, hashes, keyword search, EXIF and GPS.</li>
@@ -192,7 +199,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.1.1-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.1.0-beta" data-n="14">
+      <details class="rel-fold" id="v1.1.0-beta" data-n="15">
         <summary><span class="meta"><span class="rv">1.1.0-beta</span><time class="release-date" datetime="2026-10-09">Oct 9, 2026</time></span><span class="rn">Acquisition</span></summary>
         <ul>
             <li><b>Acquire a drive or USB drive</b> to a verified E01 or raw image.</li>
@@ -202,7 +209,7 @@
           </ul>
         <p class="rel-link"><a href="#v1.1.0-beta">Link to this release</a></p>
       </details>
-      <details class="rel-fold" id="v1.0.0-beta" data-n="15">
+      <details class="rel-fold" id="v1.0.0-beta" data-n="16">
         <summary><span class="meta"><span class="rv">1.0.0-beta</span><time class="release-date" datetime="2026-10-08">Oct 8, 2026</time></span><span class="rn">First release</span></summary>
         <ul>
             <li><b>Windows desktop app</b> with a per-user installer and everything bundled.</li>
